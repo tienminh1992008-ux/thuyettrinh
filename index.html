@@ -89,6 +89,7 @@
       box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55);
       transform-origin: center center;
       will-change: transform;
+      outline: none;
     }
 
     /* Ambient Mesh Background */
@@ -135,37 +136,31 @@
     #m-green { background: linear-gradient(135deg, #34A853, #5BB974); box-shadow: 0 18px 40px rgba(52, 168, 83, 0.22); }
 
     /* Stage Layouts for Magic Shapes (GSAP Flip Morphs Between These) */
-    /* Cover (Slide 1) */
     .magic-layer[data-layout="hero"] #m-blue   { width: 120px; height: 120px; border-radius: 50%; top: 115px; left: 110px; opacity: 0.92; }
     .magic-layer[data-layout="hero"] #m-red    { width: 92px; height: 92px; border-radius: 26px; top: 155px; right: 145px; transform: rotate(14deg); opacity: 0.9; }
     .magic-layer[data-layout="hero"] #m-yellow { width: 140px; height: 64px; border-radius: 999px; bottom: 135px; left: 150px; transform: rotate(-10deg); opacity: 0.92; }
     .magic-layer[data-layout="hero"] #m-green  { width: 110px; height: 110px; border-radius: 56px 56px 56px 14px; bottom: 120px; right: 130px; opacity: 0.9; }
 
-    /* Top Ribbon Accent (Slides 2, 7, 11, 13) */
     .magic-layer[data-layout="ribbon"] #m-blue   { width: 400px; height: 6px; border-radius: 0; top: 0; left: 0; opacity: 1; transform: none; }
     .magic-layer[data-layout="ribbon"] #m-red    { width: 400px; height: 6px; border-radius: 0; top: 0; left: 400px; opacity: 1; transform: none; }
     .magic-layer[data-layout="ribbon"] #m-yellow { width: 400px; height: 6px; border-radius: 0; top: 0; left: 800px; opacity: 1; transform: none; }
     .magic-layer[data-layout="ribbon"] #m-green  { width: 400px; height: 6px; border-radius: 0; top: 0; left: 1200px; opacity: 1; transform: none; }
 
-    /* Corner Orbs Accent (Slides 3, 4, 5, 6) */
     .magic-layer[data-layout="corners"] #m-blue   { width: 18px; height: 18px; border-radius: 50%; top: 40px; right: 152px; opacity: 1; transform: none; }
     .magic-layer[data-layout="corners"] #m-red    { width: 18px; height: 18px; border-radius: 50%; top: 40px; right: 122px; opacity: 1; transform: none; }
     .magic-layer[data-layout="corners"] #m-yellow { width: 18px; height: 18px; border-radius: 50%; top: 40px; right: 92px; opacity: 1; transform: none; }
     .magic-layer[data-layout="corners"] #m-green  { width: 18px; height: 18px; border-radius: 50%; top: 40px; right: 62px; opacity: 1; transform: none; }
 
-    /* Data Pillar Accent (Slides 8, 9) */
     .magic-layer[data-layout="data"] #m-blue   { width: 10px; height: 110px; border-radius: 99px; top: 140px; left: 26px; opacity: 0.9; transform: none; }
     .magic-layer[data-layout="data"] #m-red    { width: 10px; height: 70px; border-radius: 99px; top: 265px; left: 26px; opacity: 0.9; transform: none; }
     .magic-layer[data-layout="data"] #m-yellow { width: 10px; height: 90px; border-radius: 99px; top: 350px; left: 26px; opacity: 0.9; transform: none; }
     .magic-layer[data-layout="data"] #m-green  { width: 10px; height: 130px; border-radius: 99px; top: 455px; left: 26px; opacity: 0.9; transform: none; }
 
-    /* Alert / Balance Accent (Slides 10, 12, 14, 15) */
     .magic-layer[data-layout="frame"] #m-blue   { width: 48px; height: 10px; border-radius: 99px; top: 44px; right: 210px; opacity: 0.95; transform: none; }
     .magic-layer[data-layout="frame"] #m-red    { width: 48px; height: 10px; border-radius: 99px; top: 44px; right: 154px; opacity: 0.95; transform: none; }
     .magic-layer[data-layout="frame"] #m-yellow { width: 48px; height: 10px; border-radius: 99px; top: 44px; right: 98px; opacity: 0.95; transform: none; }
     .magic-layer[data-layout="frame"] #m-green  { width: 48px; height: 10px; border-radius: 99px; top: 44px; right: 42px; opacity: 0.95; transform: none; }
 
-    /* Outro (Slide 16) */
     .magic-layer[data-layout="outro"] #m-blue   { width: 90px; height: 90px; border-radius: 50%; bottom: 105px; right: 440px; opacity: 0.85; transform: none; }
     .magic-layer[data-layout="outro"] #m-red    { width: 70px; height: 70px; border-radius: 20px; bottom: 115px; right: 345px; opacity: 0.85; transform: rotate(18deg); }
     .magic-layer[data-layout="outro"] #m-yellow { width: 110px; height: 50px; border-radius: 99px; bottom: 125px; right: 210px; opacity: 0.88; transform: rotate(-8deg); }
@@ -396,7 +391,6 @@
       margin-bottom: 44px;
     }
 
-    /* Authentic Interactive Google Search Bar */
     .google-search-box {
       width: 780px;
       height: 76px;
@@ -1235,7 +1229,7 @@
       gap: 10px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(17, 24, 39, 0.1);
@@ -1265,6 +1259,28 @@
       transform: scale(0.92);
     }
 
+    .hud-toc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--g-blue-soft);
+      color: var(--g-blue-deep);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .hud-toc-btn:hover {
+      background: var(--g-blue);
+      color: #FFFFFF;
+    }
+
     .hud-counter {
       font-family: 'JetBrains Mono', monospace;
       font-size: 13.5px;
@@ -1285,7 +1301,7 @@
     }
 
     .hud-progress-track {
-      width: 180px;
+      width: 170px;
       height: 5px;
       background: rgba(17, 24, 39, 0.1);
       border-radius: 99px;
@@ -1301,53 +1317,241 @@
       transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Slide Overview Modal */
-    .overview-modal {
+    /* ==================== MỤC LỤC & TÌM KIẾM SLIDE DRAWER ==================== */
+    .toc-backdrop {
       position: absolute;
       inset: 0;
-      z-index: 100;
-      background: rgba(15, 23, 42, 0.84);
-      backdrop-filter: blur(14px);
-      display: none;
-      flex-direction: column;
-      padding: 44px 64px;
+      z-index: 95;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
-    .overview-modal.open {
+    .toc-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .toc-drawer {
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      left: 18px;
+      width: 470px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(17, 24, 39, 0.1);
+      border-radius: 26px;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.28);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(-112%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toc-drawer.open {
+      transform: translateX(0);
+    }
+
+    .toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toc-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(17, 24, 39, 0.06);
+      color: var(--ink-700);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .toc-close-btn:hover {
+      background: var(--g-red-soft);
+      color: var(--g-red-deep);
+    }
+
+    .toc-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .toc-search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--ink-500);
+      pointer-events: none;
+    }
+
+    .toc-search-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 38px 0 42px;
+      border-radius: 14px;
+      border: 1.5px solid var(--ink-300);
+      background: #F8FAFC;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 14.5px;
+      color: var(--ink-900);
+      outline: none;
+      user-select: text;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .toc-search-input:focus {
+      border-color: var(--g-blue);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(66, 133, 244, 0.14);
+    }
+
+    .toc-clear-btn {
+      position: absolute;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(17, 24, 39, 0.1);
+      color: var(--ink-700);
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toc-clear-btn.visible {
       display: flex;
     }
 
-    .overview-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 24px;
+    .toc-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink-500);
+      padding: 0 2px;
+    }
+
+    .toc-list {
+      flex: 1;
       overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
     }
 
-    .overview-item {
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 16px;
-      padding: 18px 20px;
+    .toc-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .toc-list::-webkit-scrollbar-thumb {
+      background: rgba(17, 24, 39, 0.16);
+      border-radius: 99px;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1.5px solid transparent;
       cursor: pointer;
-      border: 2px solid transparent;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
     }
 
-    .overview-item:hover {
-      transform: translateY(-3px);
+    .toc-item:hover {
+      background: #EFF6FF;
+      border-color: rgba(66, 133, 244, 0.35);
+      transform: translateX(3px);
+    }
+
+    .toc-item.active {
+      background: var(--g-blue-soft);
       border-color: var(--g-blue);
     }
 
-    .overview-item.current {
-      border-color: var(--g-green);
-      background: #F0FDF4;
+    .toc-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: var(--ink-700);
+      border: 1px solid rgba(17, 24, 39, 0.08);
+      flex-shrink: 0;
+    }
+
+    .toc-item.active .toc-num {
+      background: var(--g-blue);
+      color: #FFFFFF;
+      border-color: var(--g-blue);
+    }
+
+    .toc-item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toc-item-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-500);
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toc-item-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-900);
+      line-height: 1.35;
+    }
+
+    .toc-item-snippet {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--g-blue-deep);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px 8px;
+      border-radius: 7px;
+      line-height: 1.35;
+    }
+
+    .toc-empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--ink-500);
+      font-size: 14.5px;
     }
   </style>
 </head>
 <body>
   <div id="viewport">
-    <div id="stage">
+    <div id="stage" tabindex="-1">
       <div class="ambient-bg"></div>
       <div class="grid-pattern"></div>
 
@@ -1363,7 +1567,7 @@
       <div class="slides-wrapper" id="slidesWrapper">
 
         <!-- ==================== SLIDE 1: COVER ==================== -->
-        <section class="slide slide-cover active" data-layout="hero" data-title="Trang bìa">
+        <section class="slide slide-cover active" data-layout="hero" data-title="Trang bìa: Google & Tư duy thiết kế">
           <div class="cover-badge anim">
             <span class="google-dots">
               <span style="background:#4285F4"></span>
@@ -1391,14 +1595,12 @@
               <span id="typedQuery"></span><span class="typing-cursor"></span>
             </div>
             <div class="search-actions">
-              <!-- Mic SVG -->
               <svg width="24" height="24" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
                 <path fill="#34A853" d="M11 18.93h2V22h-2z"/>
                 <path fill="#FBBC04" d="M7.05 11H5c0 3.53 2.61 6.43 6 6.92v-2.08c-2.28-.46-3.95-2.46-3.95-4.84z"/>
                 <path fill="#EA4335" d="M12 15.84c-.34 0-.67-.04-1-.1v2.08c.33.06.66.1 1 .1 3.39 0 6-2.9 6-6.92h-2.05c0 2.38-1.67 4.38-3.95 4.84z"/>
               </svg>
-              <!-- Lens SVG -->
               <svg width="24" height="24" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
                 <path fill="#EA4335" d="M9 3L7.17 5H4c-1.1 0-2 .9-2 2v4h2V7h4.05l1.83-2H14V3H9z"/>
@@ -1410,12 +1612,12 @@
           </div>
 
           <div class="cover-hint anim">
-            Sử dụng phím <span class="kbd">→</span> <span class="kbd">Space</span> hoặc cuộn chuột để bắt đầu trình chiếu
+            Phím <span class="kbd">←</span> <span class="kbd">→</span> <span class="kbd">Space</span> chuyển slide • Phím <span class="kbd">M</span> mở Mục lục & Tìm slide
           </div>
         </section>
 
         <!-- ==================== SLIDE 2: AGENDA ==================== -->
-        <section class="slide" data-layout="ribbon" data-title="Mở đầu & Lộ trình trình bày">
+        <section class="slide" data-layout="ribbon" data-title="Mở đầu & Lộ trình trình bày (Agenda)">
           <div class="slide-header anim">
             <div class="kicker"><span class="kicker-dot"></span>MỞ ĐẦU & LỘ TRÌNH TRÌNH BÀY (AGENDA)</div>
             <h2 class="slide-title">Tư duy thiết kế: Động cơ đổi mới toàn cầu của Google</h2>
@@ -1495,7 +1697,7 @@
         </section>
 
         <!-- ==================== SLIDE 3: HISTORY & MISSION ==================== -->
-        <section class="slide" data-layout="corners" data-title="Phần 1: Lịch sử & Sứ mệnh">
+        <section class="slide" data-layout="corners" data-title="Phần 1: Lịch sử hình thành & Sứ mệnh cốt lõi">
           <div class="slide-header anim">
             <div class="kicker"><span class="kicker-dot"></span>PHẦN 01 — GIỚI THIỆU TẬP ĐOÀN GOOGLE</div>
             <h2 class="slide-title">Lịch sử hình thành & Sứ mệnh cốt lõi</h2>
@@ -1555,7 +1757,6 @@
                   <rect width="600" height="680" fill="url(#sky)"/>
                   <circle cx="480" cy="110" r="54" fill="#FBBC04" opacity="0.28"/>
                   <path d="M0 520 Q300 470 600 520 L600 680 L0 680 Z" fill="#34A853" opacity="0.22"/>
-                  <!-- Stylized Googleplex Campus -->
                   <rect x="70" y="250" width="210" height="270" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
                   <rect x="260" y="210" width="270" height="310" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
                   <rect x="95" y="285" width="140" height="34" rx="8" fill="#4285F4" opacity="0.85"/>
@@ -1578,7 +1779,7 @@
         </section>
 
         <!-- ==================== SLIDE 4: ECOSYSTEM ==================== -->
-        <section class="slide" data-layout="corners" data-title="Phần 1: Hệ sinh thái sản phẩm">
+        <section class="slide" data-layout="corners" data-title="Phần 1: Hệ sinh thái sản phẩm đa lĩnh vực">
           <div class="slide-header anim">
             <div class="kicker"><span class="kicker-dot" style="background:var(--g-green)"></span>PHẦN 01 — HỆ SINH THÁI ĐA LĨNH VỰC</div>
             <h2 class="slide-title">8 trụ cột sản phẩm phục vụ hàng tỷ người dùng toàn cầu</h2>
@@ -1661,7 +1862,6 @@
                   <circle cx="260" cy="300" r="64" fill="#FFFFFF" stroke="#4285F4" stroke-width="4"/>
                   <text x="260" y="298" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" fill="#111827">GOOGLE</text>
                   <text x="260" y="320" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#5F6368">ECOSYSTEM</text>
-                  <!-- 8 Orbital Nodes -->
                   <g font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
                     <circle cx="260" cy="110" r="34" fill="#4285F4"/><text x="260" y="115" fill="#fff">Search</text>
                     <circle cx="394" cy="166" r="34" fill="#EA4335"/><text x="394" y="171" fill="#fff">YouTube</text>
@@ -1683,7 +1883,7 @@
         </section>
 
         <!-- ==================== SLIDE 5: 5 STEPS DESIGN THINKING ==================== -->
-        <section class="slide" data-layout="corners" data-title="Phần 2: Quy trình 5 bước Tư duy thiết kế">
+        <section class="slide" data-layout="corners" data-title="Phần 2: Quy trình 5 bước Tư duy thiết kế tại Google">
           <div class="slide-header anim">
             <div class="kicker"><span class="kicker-dot" style="background:var(--g-red)"></span>PHẦN 02 — CÁCH GOOGLE ÁP DỤNG TƯ DUY THIẾT KẾ</div>
             <h2 class="slide-title">Quy trình 5 bước Tư duy thiết kế tại Google</h2>
@@ -1764,7 +1964,7 @@
         </section>
 
         <!-- ==================== SLIDE 6: GOOGLE DESIGN SPRINT ==================== -->
-        <section class="slide" data-layout="corners" data-title="Phần 2: Google Design Sprint">
+        <section class="slide" data-layout="corners" data-title="Phần 2: Vũ khí đặc biệt - Google Design Sprint">
           <div class="slide-header anim">
             <div class="kicker"><span class="kicker-dot" style="background:var(--g-yellow)"></span>PHẦN 02 — VŨ KHÍ ĐẶC BIỆT</div>
             <h2 class="slide-title">Google Design Sprint: Từ ý tưởng đến kiểm chứng trong thời gian ngắn</h2>
@@ -1787,7 +1987,6 @@
                 <svg viewBox="0 0 540 310" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                   <rect width="540" height="310" fill="#F8FAFC"/>
                   <rect x="40" y="34" width="460" height="220" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
-                  <!-- Sticky notes -->
                   <rect x="68" y="62" width="76" height="58" rx="8" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
                   <rect x="160" y="62" width="76" height="58" rx="8" fill="#E8F0FE" stroke="#4285F4" stroke-width="2"/>
                   <rect x="252" y="62" width="76" height="58" rx="8" fill="#FCE8E6" stroke="#EA4335" stroke-width="2"/>
@@ -1860,7 +2059,7 @@
         </section>
 
         <!-- ==================== SLIDE 7: SUCCESS ==================== -->
-        <section class="slide" data-layout="ribbon" data-title="Phần 3: Kết quả & Thành công">
+        <section class="slide" data-layout="ribbon" data-title="Phần 3: Thành công - Giá trị sản phẩm & Tốc độ đổi mới">
           <div class="slide-header anim">
             <div class="kicker"><span class="kicker-dot" style="background:var(--g-green)"></span>PHẦN 03 — KẾT QUẢ & THÀNH CÔNG ĐẠT ĐƯỢC</div>
             <h2 class="slide-title">Giá trị sản phẩm thực tiễn, Tốc độ đổi mới & Mở rộng toàn cầu</h2>
@@ -1917,7 +2116,7 @@
         </section>
 
         <!-- ==================== SLIDE 8: FINANCIAL EVIDENCE 2024-2025 ==================== -->
-        <section class="slide" data-layout="data" data-title="Phần 5: Minh chứng tài chính 2024–2025">
+        <section class="slide" data-layout="data" data-title="Phần 5: Minh chứng tài chính Alphabet (2024 – 2025)">
           <div class="slide-header anim">
             <div class="kicker"><span class="kicker-dot" style="background:var(--g-green)"></span>PHẦN 05 — MINH CHỨNG BẰNG SỐ LIỆU (BÁO CÁO TÀI CHÍNH ALPHABET)</div>
             <h2 class="slide-title">Tăng trưởng doanh thu vượt mốc 402 tỷ USD (2024 – 2025)</h2>
@@ -1975,7 +2174,7 @@
         </section>
 
         <!-- ==================== SLIDE 9: SEGMENT BREAKDOWN & OBJECTIVE VIEW ==================== -->
-        <section class="slide" data-layout="data" data-title="Phần 5: Cơ cấu tăng trưởng & Góc nhìn khách quan">
+        <section class="slide" data-layout="data" data-title="Phần 5: Cơ cấu tăng trưởng các mảng & Góc nhìn khách quan">
           <div class="slide-header anim">
             <div class="kicker"><span class="kicker-dot" style="background:var(--g-blue)"></span>PHẦN 05 — CƠ CẤU TĂNG TRƯỞNG CÁC MẢNG (2024 vs. 2025)</div>
             <h2 class="slide-title">Động lực tăng trưởng đa mảng & Đánh giá khách quan</h2>
@@ -2051,7 +2250,7 @@
         </section>
 
         <!-- ==================== SLIDE 10: 5 CHALLENGES ==================== -->
-        <section class="slide" data-layout="frame" data-title="Phần 4: 5 Khó khăn & Thách thức">
+        <section class="slide" data-layout="frame" data-title="Phần 4: 5 Khó khăn & Thách thức Google còn gặp phải">
           <div class="slide-header anim">
             <div class="kicker"><span class="kicker-dot" style="background:var(--g-red)"></span>PHẦN 04 — NHỮNG KHÓ KHĂN & THÁCH THỨC (THEO BÁO CÁO THƯỜNG NIÊN ALPHABET)</div>
             <h2 class="slide-title">5 rào cản lớn Google đang đối mặt trên quy mô toàn cầu</h2>
@@ -2140,7 +2339,7 @@
         </section>
 
         <!-- ==================== SLIDE 12: SOLUTIONS PART 2 (UX & TEAM) ==================== -->
-        <section class="slide" data-layout="frame" data-title="Phần 6: Giải pháp UX & Đội ngũ sáng tạo">
+        <section class="slide" data-layout="frame" data-title="Phần 6: Giải pháp Trải nghiệm UX & Đội ngũ sáng tạo">
           <div class="slide-header anim">
             <div class="kicker"><span class="kicker-dot" style="background:var(--g-green)"></span>PHẦN 06 — GIẢI PHÁP CẢI THIỆN & PHÁT TRIỂN (NHÓM 2)</div>
             <h2 class="slide-title">Tối ưu Trải nghiệm người dùng (UX) & Xây dựng Đội ngũ sáng tạo</h2>
@@ -2194,7 +2393,7 @@
         </section>
 
         <!-- ==================== SLIDE 13: 6 KPIs ==================== -->
-        <section class="slide" data-layout="ribbon" data-title="Phần 6: Bảng 6 chỉ số KPI đề xuất">
+        <section class="slide" data-layout="ribbon" data-title="Phần 6: Bảng 6 chỉ số KPI đề xuất đo lường hiệu quả">
           <div class="slide-header anim">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
               <div>
@@ -2265,7 +2464,7 @@
         </section>
 
         <!-- ==================== SLIDE 14: SUMMARY PROS VS CONS ==================== -->
-        <section class="slide" data-layout="frame" data-title="Phần 7: Tổng kết Thành công vs Hạn chế">
+        <section class="slide" data-layout="frame" data-title="Phần 7: Tổng kết Thành công đạt được vs. Hạn chế tồn tại">
           <div class="slide-header anim">
             <div class="kicker"><span class="kicker-dot" style="background:var(--g-green)"></span>PHẦN 07 — ĐÁNH GIÁ TỔNG KẾT</div>
             <h2 class="slide-title">Bức tranh toàn cảnh: Thành công đạt được vs. Hạn chế còn tồn tại</h2>
@@ -2300,7 +2499,7 @@
         </section>
 
         <!-- ==================== SLIDE 15: 5 LESSONS & CORE MESSAGE ==================== -->
-        <section class="slide" data-layout="frame" data-title="Phần 7: 5 Bài học & Thông điệp cốt lõi">
+        <section class="slide" data-layout="frame" data-title="Phần 7: 5 Bài học kinh nghiệm & Thông điệp cốt lõi">
           <div class="slide-header anim">
             <div class="kicker"><span class="kicker-dot" style="background:var(--g-blue)"></span>PHẦN 07 — BÀI HỌC KINH NGHIỆM & KẾT LUẬN</div>
             <h2 class="slide-title">5 bài học quản trị & đổi mới sáng tạo cho doanh nghiệp</h2>
@@ -2421,11 +2620,18 @@
 
       <!-- Floating Keynote Navigation Dock -->
       <nav class="hud-dock" aria-label="Điều khiển thuyết trình">
+        <button class="hud-toc-btn" id="tocToggleBtn" title="Mở Mục lục & Tìm slide (Phím M)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/>
+          </svg>
+          Mục lục
+        </button>
+
         <button class="hud-btn" id="prevBtn" title="Slide trước (←)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
 
-        <div class="hud-counter" id="slideCounter" title="Mở danh sách 16 slides">01 / 16</div>
+        <div class="hud-counter" id="slideCounter" title="Mở Mục lục & Tìm slide (M)">01 / 16</div>
 
         <div class="hud-progress-track" id="progressTrack" title="Nhấp để chuyển nhanh">
           <div class="hud-progress-fill" id="progressFill"></div>
@@ -2444,19 +2650,40 @@
         </button>
       </nav>
 
-      <!-- Quick Overview Modal (Click 01 / 16 to jump anywhere) -->
-      <div class="overview-modal" id="overviewModal">
-        <div style="display:flex;justify-content:space-between;align-items:center;color:#FFFFFF;">
+      <!-- Mục lục & Tìm kiếm Slide Drawer -->
+      <div class="toc-backdrop" id="tocBackdrop"></div>
+      <aside class="toc-drawer" id="tocDrawer" aria-label="Mục lục và tìm kiếm slide">
+        <div class="toc-header">
           <div>
-            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#93C5FD;letter-spacing:0.1em;">SLIDE NAVIGATOR</div>
-            <h3 style="font-size:28px;font-weight:800;">Chọn slide để di chuyển nhanh (16 Slides)</h3>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;color:var(--g-blue-deep);letter-spacing:0.08em;">
+              SLIDE NAVIGATOR • PHÍM M
+            </div>
+            <h3 style="font-size:21px;font-weight:800;color:var(--ink-900);">Mục lục & Tìm kiếm Slide</h3>
           </div>
-          <button id="closeOverview" style="padding:10px 20px;border-radius:99px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.12);color:#fff;font-weight:700;cursor:pointer;font-size:14px;">
-            Đóng (ESC)
-          </button>
+          <button class="toc-close-btn" id="tocCloseBtn" title="Đóng mục lục (Esc)">✕</button>
         </div>
-        <div class="overview-grid" id="overviewGrid"></div>
-      </div>
+
+        <div class="toc-search-wrap">
+          <svg class="toc-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+          <input
+            type="text"
+            id="tocSearchInput"
+            class="toc-search-input"
+            placeholder="Tìm theo tiêu đề, từ khóa (vd: Sprint, 402, KPI, AI)..."
+            autocomplete="off"
+          />
+          <button class="toc-clear-btn" id="tocClearBtn" title="Xóa từ khóa">✕</button>
+        </div>
+
+        <div class="toc-meta-bar">
+          <span id="tocResultCount">Hiển thị tất cả 16 slides</span>
+          <span>Nhấn <strong>Enter</strong> để mở nhanh</span>
+        </div>
+
+        <div class="toc-list" id="tocList"></div>
+      </aside>
 
     </div>
   </div>
@@ -2470,8 +2697,13 @@
     const slideCounter = document.getElementById('slideCounter');
     const progressFill = document.getElementById('progressFill');
     const progressTrack = document.getElementById('progressTrack');
-    const overviewModal = document.getElementById('overviewModal');
-    const overviewGrid = document.getElementById('overviewGrid');
+
+    const tocDrawer = document.getElementById('tocDrawer');
+    const tocBackdrop = document.getElementById('tocBackdrop');
+    const tocSearchInput = document.getElementById('tocSearchInput');
+    const tocClearBtn = document.getElementById('tocClearBtn');
+    const tocList = document.getElementById('tocList');
+    const tocResultCount = document.getElementById('tocResultCount');
 
     let currentIndex = 0;
     let isAnimating = false;
@@ -2508,7 +2740,6 @@
       typingTimer = setTimeout(typeNext, 450);
     }
 
-    // Subtle ambient float for Cover shapes
     gsap.to('.magic-shape', {
       y: '+=8',
       duration: 2.8,
@@ -2661,7 +2892,6 @@
       const currentSlide = slides[currentIndex];
       const nextSlide = slides[targetIdx];
 
-      // 1. Capture GSAP Flip state for persistent Google brand shapes
       const flipState = Flip.getState('.magic-shape');
       const nextLayout = nextSlide.getAttribute('data-layout') || 'ribbon';
       magicLayer.setAttribute('data-layout', nextLayout);
@@ -2672,13 +2902,13 @@
         absolute: true
       });
 
-      // 2. Depth Parallax Keynote Exit + Enter
       const tl = gsap.timeline({
         onComplete: () => {
           currentSlide.classList.remove('active');
           gsap.set(currentSlide, { clearProps: 'transform,opacity' });
           currentIndex = targetIdx;
           updateHUD();
+          if (tocDrawer.classList.contains('open')) renderTOC(tocSearchInput.value);
           isAnimating = false;
 
           if (currentIndex === 0) startTypingEffect();
@@ -2687,7 +2917,6 @@
         }
       });
 
-      // Exit current slide with subtle depth zoom
       tl.to(currentSlide, {
         opacity: 0,
         x: direction * -70,
@@ -2696,7 +2925,6 @@
         ease: 'power2.in'
       }, 0);
 
-      // Prepare & enter next slide
       nextSlide.classList.add('active');
       const nextAnims = nextSlide.querySelectorAll('.anim');
 
@@ -2740,40 +2968,140 @@
     }
     initFirstSlide();
 
-    /* ==================== 6. OVERVIEW DRAWER ==================== */
-    function buildOverview() {
-      overviewGrid.innerHTML = '';
-      slides.forEach((s, idx) => {
-        const div = document.createElement('div');
-        div.className = 'overview-item' + (idx === currentIndex ? ' current' : '');
-        div.innerHTML = `
-          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--g-blue-deep);margin-bottom:6px;">
-            SLIDE ${String(idx + 1).padStart(2, '0')}
-          </div>
-          <div style="font-size:15px;font-weight:700;color:var(--ink-900);line-height:1.35;">
-            ${s.getAttribute('data-title') || ''}
-          </div>
-        `;
-        div.addEventListener('click', () => {
-          overviewModal.classList.remove('open');
-          goToSlide(idx);
-        });
-        overviewGrid.appendChild(div);
-      });
+    /* ==================== 6. MỤC LỤC & TÌM KIẾM SLIDE ==================== */
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/\s+/g, ' ')
+        .trim();
     }
 
-    slideCounter.addEventListener('click', () => {
-      buildOverview();
-      overviewModal.classList.add('open');
+    const slideIndexData = slides.map((slideEl, idx) => {
+      const title = slideEl.getAttribute('data-title') || `Slide ${idx + 1}`;
+      const kickerEl = slideEl.querySelector('.kicker');
+      const kicker = kickerEl ? kickerEl.textContent.trim() : 'CASE STUDY GOOGLE';
+      const rawText = slideEl.textContent.replace(/\s+/g, ' ').trim();
+      return {
+        index: idx,
+        title,
+        kicker,
+        rawText,
+        normTitle: normalizeText(title),
+        normKicker: normalizeText(kicker),
+        normFull: normalizeText(`${idx + 1} ${title} ${kicker} ${rawText}`)
+      };
     });
 
-    document.getElementById('closeOverview').addEventListener('click', () => {
-      overviewModal.classList.remove('open');
+    function extractMatchSnippet(rawText, keyword) {
+      const normRaw = normalizeText(rawText);
+      const pos = normRaw.indexOf(keyword);
+      if (pos === -1) return '';
+      const start = Math.max(0, pos - 28);
+      const end = Math.min(rawText.length, pos + keyword.length + 52);
+      const prefix = start > 0 ? '…' : '';
+      const suffix = end < rawText.length ? '…' : '';
+      return prefix + rawText.slice(start, end).trim() + suffix;
+    }
+
+    function renderTOC(query = '') {
+      const normKey = normalizeText(query);
+      tocClearBtn.classList.toggle('visible', query.length > 0);
+      tocList.innerHTML = '';
+
+      const matches = slideIndexData.filter((item) => {
+        if (!normKey) return true;
+        return item.normFull.includes(normKey);
+      });
+
+      tocResultCount.textContent = normKey
+        ? `Tìm thấy ${matches.length} / ${slides.length} slides`
+        : `Hiển thị tất cả ${slides.length} slides`;
+
+      if (matches.length === 0) {
+        tocList.innerHTML = `<div class="toc-empty">Không tìm thấy slide nào khớp với "<strong>${query}</strong>"</div>`;
+        return;
+      }
+
+      matches.forEach((item) => {
+        const el = document.createElement('div');
+        el.className = 'toc-item' + (item.index === currentIndex ? ' active' : '');
+        el.setAttribute('data-slide-idx', item.index);
+
+        let snippetHtml = '';
+        if (normKey && !item.normTitle.includes(normKey)) {
+          const snippet = extractMatchSnippet(item.rawText, normKey);
+          if (snippet) {
+            snippetHtml = `<div class="toc-item-snippet">Khớp nội dung: "${snippet}"</div>`;
+          }
+        }
+
+        el.innerHTML = `
+          <div class="toc-num">${String(item.index + 1).padStart(2, '0')}</div>
+          <div class="toc-item-body">
+            <div class="toc-item-kicker">${item.kicker}</div>
+            <div class="toc-item-title">${item.title}</div>
+            ${snippetHtml}
+          </div>
+        `;
+
+        el.addEventListener('click', () => {
+          toggleTOC(false);
+          goToSlide(item.index);
+        });
+
+        tocList.appendChild(el);
+      });
+
+      if (!normKey) {
+        const activeEl = tocList.querySelector('.toc-item.active');
+        if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    function toggleTOC(forceOpen) {
+      const shouldOpen = typeof forceOpen === 'boolean'
+        ? forceOpen
+        : !tocDrawer.classList.contains('open');
+
+      tocDrawer.classList.toggle('open', shouldOpen);
+      tocBackdrop.classList.toggle('open', shouldOpen);
+
+      if (shouldOpen) {
+        renderTOC(tocSearchInput.value);
+        setTimeout(() => tocSearchInput.focus(), 60);
+      } else {
+        tocSearchInput.blur();
+        stage.focus();
+      }
+    }
+
+    document.getElementById('tocToggleBtn').addEventListener('click', () => toggleTOC());
+    slideCounter.addEventListener('click', () => toggleTOC(true));
+    document.getElementById('tocCloseBtn').addEventListener('click', () => toggleTOC(false));
+    tocBackdrop.addEventListener('click', () => toggleTOC(false));
+
+    tocSearchInput.addEventListener('input', (e) => {
+      renderTOC(e.target.value);
+    });
+
+    tocClearBtn.addEventListener('click', () => {
+      tocSearchInput.value = '';
+      renderTOC('');
+      tocSearchInput.focus();
     });
 
     /* ==================== 7. KEYBOARD, WHEEL, TOUCH & FULLSCREEN ==================== */
-    document.getElementById('nextBtn').addEventListener('click', nextSlide);
-    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      nextSlide();
+      stage.focus();
+    });
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      prevSlide();
+      stage.focus();
+    });
 
     progressTrack.addEventListener('click', (e) => {
       const rect = progressTrack.getBoundingClientRect();
@@ -2789,13 +3117,39 @@
         document.exitFullscreen().catch(() => {});
       }
     }
-    document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
+    document.getElementById('fullscreenBtn').addEventListener('click', () => {
+      toggleFullscreen();
+      stage.focus();
+    });
 
-    window.addEventListener('keydown', (e) => {
-      if (overviewModal.classList.contains('open')) {
-        if (e.key === 'Escape') overviewModal.classList.remove('open');
+    document.addEventListener('keydown', (e) => {
+      const isSearching = document.activeElement === tocSearchInput;
+
+      // Esc đóng Mục lục
+      if (e.key === 'Escape' && tocDrawer.classList.contains('open')) {
+        e.preventDefault();
+        toggleTOC(false);
         return;
       }
+
+      // Khi đang gõ trong ô tìm kiếm: Enter chọn ngay slide đầu tiên, phím mũi tên giữ nguyên để sửa chữ
+      if (isSearching) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const firstMatch = tocList.querySelector('.toc-item');
+          if (firstMatch) firstMatch.click();
+        }
+        return;
+      }
+
+      // Phím M bật/tắt Mục lục
+      if (e.key.toLowerCase() === 'm') {
+        e.preventDefault();
+        toggleTOC();
+        return;
+      }
+
+      // Chuyển slide bằng các nút mũi tên & phím trình chiếu
       if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) {
         e.preventDefault();
         nextSlide();
@@ -2809,14 +3163,15 @@
         e.preventDefault();
         goToSlide(slides.length - 1);
       } else if (e.key.toLowerCase() === 'f') {
+        e.preventDefault();
         toggleFullscreen();
       }
     });
 
-    // Debounced mouse wheel navigation
+    // Debounced mouse wheel navigation (tạm khóa khi đang cuộn trong Mục lục)
     let wheelLock = false;
     window.addEventListener('wheel', (e) => {
-      if (overviewModal.classList.contains('open') || wheelLock) return;
+      if (tocDrawer.classList.contains('open') || wheelLock) return;
       if (Math.abs(e.deltaY) < 18) return;
       wheelLock = true;
       if (e.deltaY > 0) nextSlide();
@@ -2833,7 +3188,7 @@
     }, { passive: true });
 
     window.addEventListener('touchend', (e) => {
-      if (overviewModal.classList.contains('open')) return;
+      if (tocDrawer.classList.contains('open')) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
