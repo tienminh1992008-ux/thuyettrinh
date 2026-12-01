@@ -1,134 +1,155 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google & Tư duy thiết kế</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/TextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0}
-body{background:#F8F9FA;font-family:'Plus Jakarta Sans',sans-serif;color:#202124;overflow:hidden;height:100vh}
-#st{position:absolute;left:50%;top:50%;width:1600px;height:900px;background:#fff;perspective:1400px;overflow:hidden;box-shadow:0 10px 60px #0002}
-#bar{position:fixed;top:0;left:0;height:6px;width:0;z-index:9;transition:width .8s;background:linear-gradient(90deg,#4285F4 25%,#EA4335 25% 50%,#FBBC05 50% 75%,#34A853 75%);background-size:100vw 100%}
-.sh{position:absolute;left:0;top:0;width:120px;height:120px;z-index:1;transition:transform 1.3s cubic-bezier(.22,1,.36,1),opacity 1s}
-.sh i{display:block;animation:fl 5s ease-in-out infinite alternate}
-@keyframes fl{to{transform:translateY(-14px) rotate3d(1,1,0,14deg)}}
-@keyframes sp{to{transform:rotate(360deg)}}
-@keyframes bl{50%{opacity:0}}
-#sb{position:absolute;left:0;top:0;width:760px;height:76px;z-index:3;background:#fff;border:2px solid #dadce0;border-radius:40px;box-shadow:0 6px 30px #0002;display:flex;align-items:center;padding:0 28px;gap:16px;font-size:28px;transform-origin:0 0;transition:transform 1.3s cubic-bezier(.22,1,.36,1),opacity .8s}
-#sb b{font-size:34px;background:linear-gradient(90deg,#4285F4,#EA4335,#FBBC05,#34A853);-webkit-background-clip:text;color:transparent}
-#sb u{width:3px;height:34px;background:#4285F4;animation:bl 1s infinite}
-.s{position:absolute;inset:0;padding:50px 90px 60px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;z-index:2;overflow:hidden}
-.s.on{opacity:1;visibility:visible}
-.a{opacity:0;transform:translate3d(0,40px,-160px) rotateY(16deg);transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .6s}
-.on .a{opacity:1;transform:none;transition-delay:calc(var(--i)*80ms + 250ms)}
-.tag{align-self:flex-start;font:700 20px 'JetBrains Mono';background:#E8F0FE;color:#4285F4;padding:7px 16px;border-radius:99px}
-h2{font-size:44px;margin:12px 0 22px;font-weight:800;max-width:1220px;line-height:1.15}
-.g{display:grid;gap:20px;flex:1;min-height:0;grid-auto-rows:1fr}
-.c{background:linear-gradient(160deg,#fff,#F1F3F4);border-radius:22px;padding:22px 26px;border-top:8px solid var(--k);font-size:24px;line-height:1.5;display:flex;flex-direction:column;justify-content:center;box-shadow:0 4px 18px #0000000d;min-height:0;overflow:hidden}
-.c b{display:block;font-size:29px;line-height:1.25;margin-bottom:8px}
-.ic{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;font-size:42px;background:color-mix(in srgb,var(--k) 20%,#fff);margin-bottom:12px;flex:none}
-.md .c{font-size:22px;padding:20px 24px}.md .c b{font-size:25px}.md .ic{width:60px;height:60px;font-size:34px}
-.sm .c{font-size:18px;padding:16px}.sm .c b{font-size:22px}.sm .ic{width:56px;height:56px;font-size:30px}
-.cp .c{flex-direction:row;align-items:center;gap:16px;padding:12px 18px;border-top:0;border-left:8px solid var(--k);font-size:20px;line-height:1.4}
-.cp .c b{font-size:24px;margin-bottom:4px}.cp .ic{margin:0;width:56px;height:56px;font-size:30px}
-.cp.lg .c{font-size:23px;padding:16px 22px}.cp.lg .c b{font-size:28px}.cp.lg .ic{width:72px;height:72px;font-size:40px}
-.cp.sm .c{font-size:17px;padding:8px 16px}.cp.sm .c b{font-size:20px;margin-bottom:2px}.cp.sm .ic{width:48px;height:48px;font-size:26px}
-.t{color:#3c4043}
-.cols{display:flex;gap:30px;flex:1;min-height:0}.col{display:flex;flex-direction:column;gap:16px;min-height:0}
-.ph{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#E8F0FE,#FEF7E0);box-shadow:0 10px 40px #0002;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:90px;flex:1;min-height:0}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph.dg img{object-fit:contain;background:#fff}
-.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 16px 10px;background:linear-gradient(transparent,#000a);color:#fff;font-size:17px;font-weight:600}
-.q{font-size:30px;font-weight:700;line-height:1.45;border-left:10px solid #4285F4;padding:24px 30px;background:#fff;border-radius:20px;box-shadow:0 8px 30px #0001}
-.ex{font-size:21px;background:#E6F4EA;border-left:10px solid #34A853;padding:16px 24px;border-radius:16px;margin-top:18px;line-height:1.5}
-ul{list-style:none;padding:0;font-size:22px;line-height:1.45}li{margin-bottom:10px}
-.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.chips span{padding:10px 18px;border-radius:99px;font-size:20px;font-weight:600;background:#F8F9FA;border:3px solid var(--k)}
-.sp2 .c:last-child{grid-column:span 2}
-.nd{position:absolute;width:230px;margin:-38px 0 0 -115px;text-align:center;padding:12px;border-radius:18px;background:#fff;border:4px solid var(--k);box-shadow:0 6px 20px #0002;font-size:24px}.nd small{display:block;color:#5f6368;font-size:19px}
-.rw{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
-.r9{flex:1;display:grid;grid-template-columns:430px 150px 150px 1fr;gap:14px;align-items:center;padding:8px 22px;font-size:24px;border-radius:16px;background:#F1F3F4;min-height:0}
-.r9.h{flex:none;background:none;font:700 16px 'JetBrains Mono';color:#5f6368;padding:0 22px;margin-bottom:8px}
-.r9 small{display:block;font-size:15px;line-height:1.3;margin-top:4px}
-.bar{height:20px;background:#dadce0;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:10px;background:var(--k);transition:width 1.6s cubic-bezier(.22,1,.36,1) .9s}.on .bar i{width:var(--w)}
-.big{font:700 52px 'JetBrains Mono';color:var(--k);line-height:1.2}
-.ill{position:absolute;left:1340px;top:70px;width:170px;height:170px}.ill svg{width:100%;height:100%;animation:fl 4s ease-in-out infinite alternate}
-#hud{position:fixed;bottom:10px;right:10px;display:flex;gap:8px;z-index:9;align-items:center;font:700 14px 'JetBrains Mono'}
-#hud button{font:inherit;padding:8px 12px;border:1px solid #dadce0;border-radius:99px;background:#fff;cursor:pointer}
-#nt{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);max-width:80vw;background:#202124;color:#fff;padding:14px 22px;border-radius:14px;z-index:9;font-size:15px;display:none}
-</style></head><body>
-<div id="bar"></div><div id="st"></div><div id="nt"></div>
-<div id="hud"><span id="pg">01 / 16</span><button id="bn">📝 Notes</button><button id="bf">⛶ Fullscreen</button></div>
+html,body{height:100%;overflow:hidden;background:#05070c;font-family:'Plus Jakarta Sans',sans-serif;color:#fff}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;overflow:hidden;background:radial-gradient(circle at 25% 15%,#1b2540,#0a0d14 70%)}
+#view,.sl{position:absolute;inset:0}
+.sl{padding:64px 90px;display:none;z-index:2;perspective:1800px}
+.sl.on{display:block}
+.sh{position:absolute;z-index:0;opacity:.28}
+h1{font-size:84px;font-weight:800;line-height:1.1;max-width:1400px}
+h2{font-size:52px;font-weight:800;margin-bottom:6px}
+.bd{font:700 20px 'JetBrains Mono',monospace;letter-spacing:2px;color:#FBBC05;margin-bottom:10px}
+.cvr{display:flex;flex-direction:column;justify-content:center}
+.sub{font-size:34px;margin-top:26px;color:#c9d3ea;max-width:1200px}
+#sb{margin-top:50px;width:1000px;padding:24px 36px;border-radius:60px;background:#fff;color:#202124;font-size:32px;box-shadow:0 0 60px rgba(66,133,244,.6)}
+.lead{font-size:25px;line-height:1.5;color:#dbe3f5;max-width:1600px;margin-top:8px}
+.g{display:grid;gap:20px;margin-top:22px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-left:6px solid var(--k);border-radius:20px;padding:20px 24px;font-size:22px;line-height:1.42;backdrop-filter:blur(8px)}
+.card b{font-size:26px;display:block;margin-bottom:4px}
+.row{display:flex;gap:46px;align-items:flex-start;margin-top:18px}
+.col{flex:1;display:flex;flex-direction:column;gap:16px}
+.fr{border-radius:26px;overflow:hidden;flex:none;background:conic-gradient(#4285F4,#EA4335,#FBBC05,#34A853,#4285F4);box-shadow:0 0 50px rgba(66,133,244,.45)}
+.fr img{width:100%;height:100%;object-fit:cover;display:block}
+.ct img{object-fit:contain;background:#fff}
+.kb img{animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.16)}}
+.halo{box-shadow:-18px -18px 50px #4285F4,18px -18px 50px #EA4335,18px 18px 50px #34A853,-18px 18px 50px #FBBC05}
+.q{font-size:29px;font-style:italic;line-height:1.45;border-left:6px solid #FBBC05;padding:18px 26px;background:rgba(251,188,5,.1);border-radius:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;font-size:21px}
+.chips span{padding:8px 16px;border-radius:30px;background:rgba(255,255,255,.1)}
+.num{font:700 54px 'JetBrains Mono',monospace;color:#FBBC05}
+table{width:100%;border-collapse:collapse;font-size:23px}
+td,th{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.15);text-align:left}
+.note{margin-top:16px;border:2px solid #FBBC05;font-size:22px}
+.tx{font-size:23px;line-height:1.5;color:#dbe3f5}
+#rk{position:absolute;left:60px;top:830px;z-index:6;transform-origin:center;opacity:0}
+.fl{animation:fk .12s infinite alternate;transform-origin:30px 93px}
+@keyframes fk{to{transform:scaleY(1.35)}}
+#gl{position:absolute;inset:0;z-index:15;opacity:0;pointer-events:none;background:#EA4335}
+#ln{position:absolute;left:0;top:540px;width:1920px;height:6px;z-index:9;opacity:0;transform-origin:right;background:linear-gradient(90deg,#4285F4,#FBBC05,#34A853);box-shadow:0 0 30px #4285F4;pointer-events:none}
+#bar{position:absolute;left:0;top:0;height:5px;width:0;z-index:30;background:linear-gradient(90deg,#4285F4 25%,#EA4335 25% 50%,#FBBC05 50% 75%,#34A853 75%)}
+#nt{position:absolute;left:90px;right:90px;bottom:70px;z-index:30;padding:18px 26px;border-radius:16px;background:rgba(0,0,0,.85);border:1px solid #4285F4;font-size:22px;display:none}
+#hud{position:fixed;right:18px;bottom:14px;z-index:50;display:flex;gap:8px;align-items:center;font:600 14px 'JetBrains Mono',monospace}
+#hud button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="view"></div>
+ <svg id="rk" viewBox="0 0 60 140" width="80" height="187"><path class="fl" d="M20 93Q30 138 40 93Z" fill="#FF9800"/><path d="M30 2C45 25 48 60 44 85H16C12 60 15 25 30 2Z" fill="#4285F4"/><circle cx="30" cy="42" r="9" fill="#fff"/><circle cx="30" cy="42" r="5.5" fill="#34A853"/><path d="M16 70L2 100l14-8zM44 70l14 30-14-8z" fill="#EA4335"/><rect x="23" y="85" width="14" height="8" rx="2" fill="#FBBC05"/></svg>
+ <div id="ln"></div><div id="gl"></div>
+ <div id="bar"></div><div id="nt"></div>
+</div>
+<div id="hud"><span id="cnt">01 / 16</span><button id="bn">Notes</button><button id="bf">Fullscreen</button></div>
 <script>
+gsap.registerPlugin(Flip,TextPlugin);
 const C=['#4285F4','#EA4335','#FBBC05','#34A853'];
-const I={
-spark:'<path d="M50 4C55 34 66 45 96 50 66 55 55 66 50 96 45 66 34 55 4 50 34 45 45 34 50 4Z" fill="#4285F4"/><path d="M80 6c2 10 5 13 14 14-9 2-12 5-14 14-2-9-5-12-14-14 9-1 12-4 14-14Z" fill="#FBBC05"/><circle cx="18" cy="82" r="7" fill="#EA4335"/>',
-shield:'<path d="M50 5 88 20v30c0 25-18 40-38 46C30 90 12 75 12 50V20Z" fill="#34A853"/><path d="m32 50 13 13 24-26" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-lens:'<circle cx="42" cy="42" r="29" fill="#E8F0FE" stroke="#4285F4" stroke-width="10"/><path d="m64 64 28 28" stroke="#EA4335" stroke-width="13" stroke-linecap="round"/>',
-bulb:'<circle cx="50" cy="40" r="30" fill="#FBBC05"/><rect x="37" y="68" width="26" height="16" rx="5" fill="#5f6368"/><path d="M42 90h16" stroke="#5f6368" stroke-width="6" stroke-linecap="round"/><path d="M50 22v14m-8 8h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
-rocket:'<path d="M50 4C72 22 76 52 64 74H36C24 52 28 22 50 4Z" fill="#EA4335"/><circle cx="50" cy="38" r="10" fill="#fff"/><path d="m36 74-14 12 6-24ZM64 74l14 12-6-24Z" fill="#4285F4"/><path d="M42 78h16l-8 18Z" fill="#FBBC05"/>',
-globe:'<circle cx="50" cy="50" r="42" fill="#4285F4"/><g fill="none" stroke="#fff" stroke-width="4"><ellipse cx="50" cy="50" rx="17" ry="42"/><path d="M8 50h84M14 28h72M14 72h72"/></g>',
-trend:'<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#34A853" stroke-width="9"><path d="M8 84 34 56l18 12 40-48"/><path d="M70 18h22v22"/></g><rect x="8" y="90" width="84" height="4" rx="2" fill="#dadce0"/>',
-people:'<circle cx="34" cy="32" r="16" fill="#4285F4"/><circle cx="68" cy="36" r="14" fill="#EA4335"/><path d="M6 86c0-24 14-34 28-34s28 10 28 34ZM56 86c0-16 8-26 18-26 12 0 20 10 20 26Z" fill="#FBBC05"/>'};
-const ill=(n,st='')=>`<div class="a ill" style="--i:3;${st}"><svg viewBox="0 0 100 100">${I[n]}</svg></div>`;
-const pic=(src,alt,em,cap,cl='',st='',i=2)=>`<figure class="ph a ${cl}" style="--i:${i};${st}"><span>${em}</span><img src="images/${src}" alt="${alt}" decoding="async" onerror="this.remove()"><figcaption>${cap}</figcaption></figure>`;
-const H=(t,h)=>`<span class="tag a" style="--i:0">${t}</span><h2 class="a" style="--i:1">${h}</h2>`;
-const K=(a,n,cl='',st='')=>`<div class="g ${cl}" style="grid-template-columns:repeat(${n},1fr);${st}">${a.map((x,i)=>{const m=x[0].match(/^(\S+)\s+([\s\S]*)$/);return `<div class="c a" style="--i:${i+2};--k:${C[i%4]}"><div class="ic">${m[1]}</div><div class="tx"><b>${m[2]}</b><div class="t">${x[1]||''}</div></div></div>`}).join('')}</div>`;
-const L=(a,e)=>'<ul>'+a.map(x=>`<li>${e} ${x}</li>`).join('')+'</ul>';
-let ring='<svg class="a" style="position:absolute;left:850px;top:220px;--i:2" width="560" height="560"><circle cx="280" cy="280" r="270" fill="none" stroke="#dadce0" stroke-width="3" stroke-dasharray="10 12"/><g style="transform-origin:280px 280px;transform-box:view-box;animation:sp 9s linear infinite"><circle cx="280" cy="10" r="11" fill="#EA4335"/></g></svg>';
-[['01. Understand','🧠 Thấu hiểu'],['02. Define','🎯 Xác định'],['03. Sketch','✏️ Phác thảo'],['04. Decide','⚖️ Quyết định'],['05. Prototype','🛠️ Nguyên mẫu'],['06. Validate','✅ Kiểm chứng']].forEach((n,i)=>{const a=(-90+60*i)*Math.PI/180;ring+=`<div class="nd a" style="left:${1130+270*Math.cos(a)}px;top:${500+270*Math.sin(a)}px;--k:${C[i%4]};--i:${i+3}"><b>${n[0]}</b><small>${n[1]}</small></div>`});
-const rows=[['🔍 Google Search & hoạt động liên quan','198,1','224,5',224.5,''],['☁️ Google Cloud','43,2','58,7',58.7,'<small><b>Tăng trưởng ~35,8%</b> 📈</small>'],['▶️ Quảng cáo YouTube','36,1','40,4',40.4,'<small>Tổng doanh thu YouTube từ quảng cáo và đăng ký dịch vụ vượt <b>60 tỷ USD</b> năm 2025</small>'],['🌐 Google Services','304,9','342,7',342.7,'']];
-const S=[
-`<h1 class="a" style="--i:0;position:absolute;top:120px;left:250px;width:1100px;text-align:center;font-size:56px;font-weight:800;line-height:1.25">PHÂN TÍCH CÁCH TẬP ĐOÀN <span style="color:#4285F4">GOOGLE</span> ÁP DỤNG TƯ DUY THIẾT KẾ</h1><p class="a" style="--i:2;position:absolute;top:455px;left:250px;width:1100px;text-align:center;font-size:30px;color:#5f6368;line-height:1.5">Để phát triển đột phá và đạt được thành công bền vững trên quy mô toàn cầu</p><div class="a" style="--i:3;position:absolute;top:620px;left:250px;width:1100px;text-align:center;font-size:64px;letter-spacing:26px">🔍💡🛠️🧪🚀</div>`,
-H('🧭 MỞ ĐẦU & AGENDA','🧭 Mở đầu & lộ trình trình bày')+ill('lens')+`<p class="a" style="--i:2;font-size:24px;line-height:1.55;margin-bottom:20px;color:#3c4043;max-width:1230px">Trong thời đại công nghệ phát triển nhanh, Tư duy thiết kế (Design Thinking) giúp Google không chỉ tạo ra công nghệ mạnh mà còn thấu hiểu hành vi người dùng, thử nghiệm thực tế và phát triển phương pháp <b>Design Sprint</b> tạo ra các sản phẩm có sức ảnh hưởng toàn cầu.</p>`+K([['🏢 Giới thiệu tập đoàn Google','Phần 1'],['🧠 Cách áp dụng Tư duy thiết kế & Design Sprint','Phần 2'],['🚀 Kết quả & thành công đạt được','Phần 3'],['⚠️ Khó khăn & thách thức còn gặp phải','Phần 4'],['📊 Minh chứng số liệu tài chính (2024–2025)','Phần 5'],['🛠️ Giải pháp cải thiện & phát triển','Phần 6'],['🎯 Đánh giá tổng kết & bài học kinh nghiệm','Phần 7']],4,'sp2 md'),
-H('🏢 PHẦN 1','🌐 Lịch sử hình thành & sứ mệnh cốt lõi')+`<div class="cols"><div class="col" style="flex:1">`+K([['📅 Tháng 9/1998','Thành lập bởi <strong>Larry Page & Sergey Brin</strong>; trụ sở chính tại <strong>Mountain View, California, Hoa Kỳ</strong>; khởi đầu là công cụ tìm kiếm thông tin trên Internet.'],['🏛️ Năm 2015','Tái cấu trúc thành công ty con chủ lực thuộc tập đoàn <strong>Alphabet Inc.</strong>']],1,'cp lg')+`<div class="q a" style="--i:4;font-size:26px">🌍 “Sắp xếp thông tin của thế giới và làm cho thông tin trở nên hữu ích, dễ tiếp cận đối với mọi người.”</div></div><div class="col" style="width:600px">`+pic('googleplex.jpg','Trụ sở Googleplex tại Mountain View, California với dàn xe đạp nhiều màu','🏢','🚲 Googleplex – Mountain View, California: văn hóa cởi mở từ năm 1998','','',3)+`</div></div><div class="chips">${['🎯 Đặt người dùng làm trung tâm','💡 Không ngừng đổi mới công nghệ','✨ Sản phẩm đơn giản, dễ sử dụng','❤️ Cải thiện trải nghiệm khách hàng','🌍 Giải pháp phạm vi toàn cầu'].map((x,i)=>`<span class="a" style="--i:${i+5};--k:${C[i%4]}">${x}</span>`).join('')}</div>`,
-H('🏢 PHẦN 1','🧩 Hệ sinh thái sản phẩm đa lĩnh vực')+`<div class="cols"><div class="col" style="width:660px">`+pic('google-ecosystem.png','Sơ đồ The Google Ecosystem','🧩','The Google Ecosystem – kết nối liền mạch Cloud, Workspace, Chrome & nền tảng cốt lõi','dg','',2)+`</div><div class="col" style="flex:1">`+K([['🔍 Google Search','Công cụ tìm kiếm thông tin.'],['▶️ YouTube','Video trực tuyến & giải trí.'],['🤖 Android','Hệ điều hành di động.'],['✉️ Gmail','Dịch vụ thư điện tử (email).'],['🗺️ Google Maps','Bản đồ số và định vị.'],['🌐 Google Chrome','Trình duyệt Internet.'],['☁️ Google Cloud','Điện toán đám mây.'],['✨ Gemini & AI','Trí tuệ nhân tạo và các công nghệ AI.']],2,'cp')+`</div></div>`,
-H('🧠 PHẦN 2','💡 Quy trình 5 bước Tư duy thiết kế tại Google')+`<div class="cols"><div class="col" style="width:520px">`+pic('design-thinking-loop.png','Vòng lặp Empathize, Define, Ideate, Prototype, Test','🔄','Vòng lặp thử nghiệm & cải tiến liên tục, không đi theo đường thẳng','dg','',2)+`<div class="ex a" style="--i:8;margin:0;font-size:18px"><b>🔎 Ví dụ thực tiễn:</b> Giao diện trang chủ Google Search tối giản để người dùng tập trung hoàn toàn vào nội dung cần tìm nhanh chóng, chính xác và dễ hiểu.</div></div><div class="col" style="flex:1">`+K([['❤️ 1. Thấu hiểu khách hàng (Empathize)','Thu thập phản hồi, nghiên cứu hành vi tìm kiếm, quan sát cách người dùng sử dụng sản phẩm, tìm hiểu khác biệt nhu cầu giữa các quốc gia và nhóm khách hàng.'],['🎯 2. Xác định vấn đề (Define)','Người dùng khó tìm thông tin phù hợp; giao diện chưa thuận tiện; cần truy cập trên nhiều thiết bị; cần hoạt động tốt với nhiều ngôn ngữ và điều kiện Internet khác nhau.'],['💡 3. Đưa ra ý tưởng (Ideate)','Khuyến khích hợp tác đa bộ phận: <i>Nhà thiết kế + Kỹ sư công nghệ + Nhà nghiên cứu UX + Quản lý sản phẩm</i>.'],['🛠️ 4. Xây dựng nguyên mẫu (Prototype)','Thiết kế giao diện mới, xây dựng phiên bản thử nghiệm tính năng, tạo mô hình tương tác để kiểm tra khả năng hoạt động trước khi phát triển hoàn chỉnh.'],['🧪 5. Kiểm tra & Đánh giá (Test)','Đưa sản phẩm thử nghiệm đến người dùng thu thập phản hồi, phân tích, phát hiện điểm chưa phù hợp, điều chỉnh thiết kế và tiếp tục hoàn thiện.']],1,'cp sm')+`</div></div>`,
-H('🧠 PHẦN 2','🏃 Vũ khí đặc biệt: Google Design Sprint')+`<div class="col" style="width:660px;flex:1"><p class="a" style="--i:2;font-size:25px;line-height:1.55;color:#3c4043">Phương pháp giải quyết vấn đề do Google phát triển, kết hợp tư duy thiết kế, nghiên cứu người dùng, xây dựng nguyên mẫu và kiểm tra thực tế với khách hàng trong thời gian ngắn. <b>6 giai đoạn chuẩn</b> nối tiếp thành một vòng lặp liên tục 👉</p>`+pic('design-sprint-team.jpg','Đội ngũ đa chuyên môn dán giấy note thảo luận trong Design Sprint','👥','Đội ngũ đa chuyên môn dán giấy note, thảo luận trực tiếp để nhanh chóng ra nguyên mẫu','','',3)+`</div>`+ring,
-H('🚀 PHẦN 3','🏆 Thành công: giá trị & tốc độ đổi mới')+ill('rocket')+K([['1️⃣ Sản phẩm đáp ứng nhu cầu thực tế','🔍 <i>Google Search:</i> Tìm kiếm thông tin nhanh chóng, thuận tiện.<br>✉️ <i>Gmail:</i> Giao tiếp và quản lý email dễ dàng.<br>🗺️ <i>Google Maps:</i> Hỗ trợ tìm đường và định vị.<br>▶️ <i>YouTube:</i> Cung cấp nội dung video và giải trí.'],['2️⃣ Nâng cao tốc độ đổi mới sáng tạo','⚡ Rút ngắn thời gian từ ý tưởng đến nguyên mẫu; giảm thời gian tranh luận kéo dài; phát hiện ý tưởng không khả thi sớm hơn; tăng phối hợp liên phòng ban (Design Sprint trở thành phương pháp khởi động dự án quan trọng).'],['3️⃣ Mở rộng thị trường & năng lực cạnh tranh','🌍 Phát triển sản phẩm đa quốc gia, đa ngôn ngữ, thích nghi tốt với nhu cầu đa dạng của thị trường quốc tế.']],3,'md','margin-top:70px'),
-H('📊 PHẦN 5','💰 Minh chứng tài chính Alphabet (2024 – 2025)')+`<div class="g" style="width:810px;grid-template-columns:1fr 1fr;grid-template-rows:1.1fr .8fr 1.1fr;margin-top:6px"><div class="c a" style="--i:2;--k:#4285F4"><b>📅 Tổng doanh thu 2024</b><div class="big" style="--k:#4285F4"><span class="n" data-n="350.018" data-d="3">350,018</span></div>tỷ USD</div><div class="c a" style="--i:3;--k:#34A853"><b>📅 Tổng doanh thu 2025</b><div class="big" style="--k:#34A853"><span class="n" data-n="402.836" data-d="3">402,836</span></div>tỷ USD</div><div class="c a" style="--i:4;--k:#EA4335;grid-column:span 2"><b>📈 Mức tăng trưởng</b><div class="big" style="--k:#EA4335">~<span class="n" data-n="15.1" data-d="1">15,1</span>%</div></div><div class="c a" style="--i:5;--k:#FBBC05;grid-column:span 2;font-size:21px"><b>✨ Minh chứng đổi mới sản phẩm</b>Liên tục cải tiến Google Search, Google Maps, Gmail; mở rộng AI <strong>Google Gemini</strong> vào tìm kiếm, làm việc và học tập; áp dụng Design Sprint kiểm chứng nhanh ý tưởng.</div></div>`+ill('trend','left:1010px;top:130px;width:430px;height:230px')+`<p class="a" style="--i:6;position:absolute;left:940px;top:812px;width:560px;text-align:center;font:700 17px 'JetBrains Mono';color:#5f6368">📈 Minh họa đà tăng trưởng 2024 → 2025</p>`,
-H('📊 PHẦN 5','📑 Cơ cấu tăng trưởng & góc nhìn khách quan')+`<div class="r9 h a" style="--i:2"><span>MẢNG</span><span>2024 (TỶ USD)</span><span>2025 (TỶ USD)</span><span>MỨC ĐỘ</span></div><div class="rw">`+rows.map((r,i)=>`<div class="r9 a" style="--i:${i+3};--k:${C[i]};--w:${r[3]/342.7*100}%"><b>${r[0]}</b><span>${r[1]}</span><b style="color:${C[i]}">${r[2]}</b><div><div class="bar"><i></i></div>${r[4]}</div></div>`).join('')+`</div><div class="ex a" style="--i:8;background:#FEF7E0;border-color:#FBBC05;font-size:20px"><b>📌 Nhận xét quan trọng:</b> Các số liệu trên chứng minh quy mô và kết quả kinh doanh của Alphabet, nhưng không thể khẳng định toàn bộ mức tăng trưởng chỉ do Design Thinking tạo ra — thành công còn đến từ công nghệ, chiến lược kinh doanh, thương hiệu và nguồn nhân lực.</div>`,
-H('⚠️ PHẦN 4','⚔️ 5 khó khăn & thách thức Google còn gặp')+ill('lens')+K([['⚔️ Cạnh tranh ngày càng gay gắt','Sự phát triển của các công cụ tìm kiếm & nền tảng AI mới, cạnh tranh điện toán đám mây, mạng xã hội và video đòi hỏi cải tiến liên tục.'],['🔒 Bảo mật & Quyền riêng tư','Bảo vệ thông tin cá nhân, đảm bảo an toàn dữ liệu, minh bạch sử dụng dữ liệu và tuân thủ pháp luật nhiều quốc gia.'],['💸 Chi phí R&D cao','Nghiên cứu công nghệ mới, phát triển AI và thử nghiệm sản phẩm đòi hỏi nguồn vốn, nhân lực, hạ tầng lớn; không phải ý tưởng nào cũng thành công.'],['🌍 Khó khăn đáp ứng nhu cầu toàn cầu','Khác biệt về ngôn ngữ, văn hóa, thói quen sử dụng, điều kiện Internet và khả năng tiếp cận công nghệ.'],['⚖️ Áp lực pháp lý & đạo đức công nghệ','Vấn đề cạnh tranh, bản quyền, kiểm soát nội dung, quyền riêng tư và trách nhiệm khi phát triển AI (theo báo cáo thường niên Alphabet).']],5,'sm','margin-top:70px'),
-H('🛠️ PHẦN 6','🛡️ Giải pháp: sản phẩm, công nghệ & bảo mật')+ill('shield')+K([['🔬 Tăng cường nghiên cứu nhu cầu người dùng','Khảo sát thường xuyên đa nhóm tuổi/quốc gia, nghiên cứu khó khăn thực tế và tạo điều kiện cho người dùng thử nghiệm sản phẩm trực tiếp.'],['🤖 Đẩy mạnh đổi mới công nghệ','Tiếp tục đầu tư vào AI, cải thiện tốc độ & độ chính xác tìm kiếm, phát triển tính năng mới cho Google Workspace và ứng dụng AI trong giáo dục, công việc.'],['🛡️ Nâng cao bảo mật & Quyền riêng tư','Minh bạch thu thập/sử dụng dữ liệu, tăng cường bảo vệ thông tin, cho phép người dùng kiểm soát dữ liệu cá nhân và đảm bảo AI an toàn, có trách nhiệm.']],3,'md','margin-top:70px'),
-H('🛠️ PHẦN 6','🎨 Giải pháp: UX & đội ngũ sáng tạo')+ill('people')+K([['🎨 Cải thiện trải nghiệm người dùng (UX)',L(['Thiết kế giao diện đơn giản, dễ sử dụng.','Hỗ trợ tốt hơn cho người khuyết tật.','Tối ưu hóa sản phẩm trên điện thoại.','Hỗ trợ nhiều ngôn ngữ và điều kiện kết nối Internet khác nhau.'],'📱')],['🚀 Phát triển đội ngũ nhân viên sáng tạo',L(['Tổ chức thường xuyên các buổi <strong>Design Sprint</strong>.','Khuyến khích nhân viên đưa ra ý tưởng mới, tăng hợp tác giữa các bộ phận.','Xây dựng môi trường làm việc cởi mở, <strong>chấp nhận thử nghiệm và học hỏi từ thất bại</strong>.'],'💡')]],2,'md','margin-top:70px'),
-H('🛠️ PHẦN 6','📏 6 chỉ số KPI đề xuất đo lường hiệu quả')+ill('trend')+K([['😊 Mức độ hài lòng khách hàng','Đánh giá trải nghiệm.'],['🔄 Tỷ lệ người dùng quay lại','Đánh giá khả năng giữ chân.'],['⏱️ Thời gian hoàn thành nhiệm vụ','Đánh giá tính tiện lợi.'],['🐛 Tỷ lệ lỗi sản phẩm','Đánh giá chất lượng.'],['⚡ Thời gian phát triển nguyên mẫu','Đánh giá tốc độ đổi mới.'],['🎯 Tỷ lệ ý tưởng thử nghiệm thành công','Đánh giá hiệu quả sáng tạo.']],3,'md','margin-top:70px')+`<p class="a" style="--i:9;margin-top:12px;font-size:18px;color:#5f6368">📝 Đề xuất quản trị, không phải số liệu nội bộ do Google công bố.</p>`,
-H('🎯 PHẦN 7','⚖️ Tổng kết: thành công vs. hạn chế')+ill('globe')+K([['✅ Thành công đạt được (6 giá trị)',L(['Hiểu rõ nhu cầu khách hàng.','Thúc đẩy khả năng sáng tạo và đổi mới.','Tăng cường sự hợp tác giữa các bộ phận.','Giảm rủi ro khi phát triển sản phẩm mới.','Cải thiện chất lượng và trải nghiệm người dùng.','Tạo lợi thế cạnh tranh trên thị trường quốc tế.'],'✔️')],['⚠️ Hạn chế còn tồn tại (5 yếu tố)',L(['Cạnh tranh công nghệ.','Bảo mật và quyền riêng tư.','Chi phí nghiên cứu và phát triển.','Khác biệt văn hóa giữa các thị trường.','Trách nhiệm pháp lý và đạo đức khi ứng dụng AI.'],'🔸')]],2,'md','margin-top:70px'),
-H('🎯 PHẦN 7','🌟 5 bài học kinh nghiệm & thông điệp cốt lõi')+`<div style="width:730px;flex:1;min-height:0;display:flex;flex-direction:column;gap:12px">${[['🎯 Khách hàng là trung tâm','Muốn phát triển bền vững phải hiểu khách hàng cần gì.'],['💡 Không ngừng sáng tạo','Thường xuyên cải tiến sản phẩm và dịch vụ.'],['🚀 Dám thử nghiệm','Không nên chờ đợi một ý tưởng hoàn hảo mới bắt đầu thực hiện.'],['🤝 Hợp tác đa chuyên môn','Kết hợp kiến thức và kinh nghiệm nhiều bộ phận để tìm giải pháp tốt hơn.'],['🔄 Cải tiến liên tục','Luôn lắng nghe phản hồi và hoàn thiện sản phẩm.']].map((x,i)=>`<div class="a" style="--i:${i+2};flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;border-left:8px solid ${C[i%4]};padding:6px 20px;background:#F1F3F4;border-radius:14px;font-size:21px;line-height:1.35"><b style="font-size:24px">${x[0]}</b>${x[1]}</div>`).join('')}</div><div class="q a" style="--i:8;position:absolute;left:870px;top:240px;width:610px;height:520px;display:flex;align-items:center;border-color:#EA4335;font-size:30px">“Muốn thành công và phát triển lâu dài, doanh nghiệp không chỉ cần công nghệ hiện đại mà còn phải biết đặt con người và nhu cầu khách hàng vào trung tâm của quá trình đổi mới.” 💙</div>`,
-`<h2 class="a" style="--i:0;position:absolute;top:175px;left:0;width:1600px;max-width:none;text-align:center;font-size:48px">🎉 Cảm ơn quý thầy cô & các bạn đã lắng nghe! 🙏 Q&A</h2><div style="position:absolute;top:275px;left:90px;width:1420px;height:565px;display:flex">`+K([['📘 Google – Our Story','Lịch sử hình thành và phát triển Google.'],['📗 Google Design – Sprinting Ahead','Quá trình hình thành và ứng dụng Design Sprint.'],['📙 Google Design Sprint Kit','Phương pháp và quy trình Design Sprint.'],['📕 Google Design – Putting Users at the Heart of a Global Design Sprint','Tư duy lấy người dùng làm trung tâm.'],['📊 Alphabet – Annual Report 2025','Số liệu tài chính và doanh thu.'],['⚠️ Alphabet – Báo cáo rủi ro và thách thức kinh doanh','Các khó khăn và rủi ro của doanh nghiệp.']],3,'md')+'</div>'
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const t=(b,h)=>`<div class="bd c">${b}</div><h2 class="c">${h}</h2>`;
+const cd=(a,n)=>`<div class="g" style="grid-template-columns:repeat(${n},1fr)">`+a.map((x,i)=>`<div class="card c tilt" style="--k:${C[i%4]}"><b>${x[0]} ${x[1]}</b>${x[2]||''}</div>`).join('')+'</div>';
+const im=(s,a,w,h,k='')=>`<div class="fr c ${k}" style="width:${w}px;height:${h}px"><img src="images/${s}" alt="${a}" onerror="this.style.display='none'"></div>`;
+const H=[
+`<div class="cvr" style="height:100%"><div class="bd c">CASE STUDY QUẢN TRỊ & ĐỔI MỚI SÁNG TẠO</div><h1 class="c">PHÂN TÍCH CÁCH TẬP ĐOÀN GOOGLE ÁP DỤNG TƯ DUY THIẾT KẾ</h1><p class="sub c">Để phát triển đột phá và đạt được thành công bền vững trên quy mô toàn cầu</p><div id="sb" class="c">🔍 <span id="typed"></span></div></div>`,
+t('MỞ ĐẦU & LỘ TRÌNH','Nội dung trình bày')+`<p class="lead c">Trong kỷ nguyên công nghệ tăng tốc, Tư duy thiết kế giúp Google không chỉ phát triển công nghệ mà còn thấu hiểu hành vi người dùng, thử nghiệm thực tế và sáng tạo phương pháp <b>Design Sprint</b> tạo ra các sản phẩm có sức ảnh hưởng toàn cầu.</p>`+cd([['🏢','01. Giới thiệu Google','Lịch sử, lĩnh vực & sứ mệnh'],['🧠','02. Ứng dụng Tư duy thiết kế','Quy trình 5 bước & Design Sprint'],['🚀','03. Kết quả & Thành công','Sản phẩm, tốc độ & thị trường'],['⚠️','04. Khó khăn & Thách thức','5 rào cản lớn hiện nay'],['📊','05. Minh chứng số liệu 2024–2025','Báo cáo tài chính Alphabet'],['🛠️','06. Giải pháp phát triển','Công nghệ, UX, con người & KPI'],['🎯','07. Đánh giá tổng kết','Thành công, hạn chế & bài học']],4),
+t('PHẦN 1 – GIỚI THIỆU','Lịch sử hình thành & sứ mệnh cốt lõi')+`<div class="row"><div class="col"><div class="card c tilt" style="--k:#4285F4"><b>Tháng 9/1998</b>Thành lập bởi <b style="display:inline;font-size:22px">Larry Page & Sergey Brin</b>; trụ sở chính tại Mountain View, California, Hoa Kỳ; khởi đầu là công cụ tìm kiếm thông tin trên Internet.</div><div class="card c tilt" style="--k:#EA4335"><b>Năm 2015</b>Tái cấu trúc thành công ty con chủ lực thuộc tập đoàn Alphabet Inc.</div><div class="q c">“Sắp xếp thông tin của thế giới và làm cho thông tin trở nên hữu ích, dễ tiếp cận đối với mọi người.”</div><div class="chips c"><span>🎯 Người dùng là trung tâm</span><span>💡 Không ngừng đổi mới</span><span>✨ Đơn giản, dễ dùng</span><span>❤️ Cải thiện trải nghiệm</span><span>🌍 Quy mô toàn cầu</span></div></div>${im('googleplex.jpg','Trụ sở Googleplex',600,550,'kb')}</div>`,
+t('PHẦN 1 – GIỚI THIỆU','Hệ sinh thái sản phẩm đa lĩnh vực')+`<div class="row"><div class="col">${cd([['🔍','Google Search','Công cụ tìm kiếm thông tin'],['▶️','YouTube','Video trực tuyến & giải trí'],['🤖','Android','Hệ điều hành di động'],['✉️','Gmail','Dịch vụ thư điện tử'],['🗺️','Google Maps','Bản đồ số và định vị'],['🌐','Google Chrome','Trình duyệt Internet'],['☁️','Google Cloud','Điện toán đám mây'],['✨','Gemini & AI','Trí tuệ nhân tạo và các công nghệ AI']],2)}</div>${im('google-ecosystem.png','Hệ sinh thái Google',640,640,'ct halo')}</div>`,
+t('PHẦN 2 – TƯ DUY THIẾT KẾ','Quy trình 5 bước tại Google')+`<div class="row"><div class="col" style="flex:none;width:520px">${im('design-thinking-loop.png','Quy trình 5 bước Tư duy thiết kế',520,510,'ct')}<div class="tx c">Ví dụ: giao diện trang chủ Google Search tối giản giúp người dùng tập trung 100% vào nội dung cần tìm nhanh chóng, chính xác và dễ hiểu.</div></div><div class="col" style="gap:12px">`+[['❤️','Thấu hiểu khách hàng (Empathize)','Thu thập phản hồi, nghiên cứu hành vi tìm kiếm, quan sát cách dùng thực tế, tìm hiểu khác biệt nhu cầu giữa các quốc gia.'],['🎯','Xác định vấn đề (Define)','Khó tìm thông tin chuẩn; giao diện chưa thuận tiện; cần truy cập nhiều thiết bị, đa ngôn ngữ, Internet khác nhau.'],['💡','Đưa ra ý tưởng (Ideate)','Hợp tác đa bộ phận: nhà thiết kế, kỹ sư, nhà nghiên cứu UX, quản lý sản phẩm.'],['🛠️','Xây dựng nguyên mẫu (Prototype)','Thiết kế giao diện mới, tạo mô hình tương tác thử nghiệm trước khi phát triển hoàn chỉnh.'],['🧪','Kiểm tra & Đánh giá (Test)','Đưa bản thử nghiệm đến người dùng, phân tích phản hồi, điều chỉnh thiết kế và hoàn thiện.']].map((x,i)=>`<div class="card c" style="--k:${C[i%4]};font-size:20px;padding:14px 20px"><b style="font-size:24px">${x[0]} ${x[1]}</b>${x[2]}</div>`).join('')+`</div></div>`,
+t('PHẦN 2 – DESIGN SPRINT','Vũ khí đặc biệt: Google Design Sprint')+`<div class="row"><div class="col" style="flex:none;width:660px">${im('design-sprint-team.jpg','Nhóm thảo luận Google Design Sprint',660,455)}<div class="tx c">Phương pháp giải quyết vấn đề do Google phát triển, kết hợp tư duy thiết kế, nghiên cứu người dùng, xây dựng nguyên mẫu và kiểm tra thực tế với khách hàng trong thời gian cực ngắn.</div></div><div class="col" style="gap:12px;position:relative">`+['Understand|Thấu hiểu vấn đề','Define|Xác định mục tiêu','Sketch|Phác thảo giải pháp','Decide|Quyết định phương án','Prototype|Xây dựng nguyên mẫu','Validate|Kiểm chứng với khách hàng thực tế'].map((x,i)=>`<div class="card c spin" style="--k:${C[i%4]};display:flex;gap:18px;align-items:center"><span class="num" style="font-size:36px;color:${C[i%4]}">0${i+1}</span><span><b style="margin:0">${x.split('|')[0]}</b>${x.split('|')[1]}</span></div>`).join('')+`</div></div>`,
+t('PHẦN 3 – THÀNH CÔNG','Giá trị sản phẩm & tốc độ đổi mới')+cd([['1️⃣','Sản phẩm giải quyết đúng nhu cầu','🔍 Google Search: tìm kiếm nhanh chóng<br>✉️ Gmail: giao tiếp, quản lý email<br>🗺️ Google Maps: tìm đường, định vị<br>▶️ YouTube: video và giải trí'],['2️⃣','Nâng cao tốc độ đổi mới','Rút ngắn thời gian từ ý tưởng đến nguyên mẫu; giảm tranh luận kéo dài; phát hiện sớm ý tưởng không khả thi; tăng phối hợp giữa các phòng ban. Design Sprint là phương pháp khởi động dự án quan trọng.'],['3️⃣','Mở rộng thị trường & cạnh tranh','Phát triển sản phẩm đa quốc gia, đa ngôn ngữ, đa đối tượng người dùng; thích nghi tốt với nhu cầu đa dạng của thị trường quốc tế.']],3),
+t('PHẦN 5 – MINH CHỨNG TÀI CHÍNH','Doanh thu Alphabet 2024 – 2025')+`<div class="row"><div class="card c" style="width:880px;height:470px;--k:#4285F4"><div style="position:relative;height:100%"><canvas id="cA"></canvas></div></div><div class="col"><div class="card c" style="--k:#4285F4"><b>Tổng doanh thu 2024</b><span class="num" data-v="350.018" data-d="3">0</span> tỷ USD</div><div class="card c" style="--k:#34A853"><b>Tổng doanh thu 2025</b><span class="num" data-v="402.836" data-d="3">0</span> tỷ USD</div><div class="card c" style="--k:#FBBC05"><b>Mức tăng trưởng</b><span class="num">~<span class="num" data-v="15.1" data-d="1">0</span>%</span> (tăng hơn 52,8 tỷ USD)</div></div></div><div class="card c note" style="--k:#FBBC05"><b>Minh chứng đổi mới sản phẩm:</b> liên tục cải tiến Google Search, Maps, Gmail; mở rộng AI Google Gemini vào tìm kiếm, làm việc và học tập; áp dụng Design Sprint kiểm chứng nhanh ý tưởng bằng nguyên mẫu và phản hồi thực tế.</div>`,
+t('PHẦN 5 – MINH CHỨNG TÀI CHÍNH','Cơ cấu tăng trưởng các mảng (2025)')+`<div class="row"><div class="card c" style="width:820px;height:430px;--k:#34A853"><div style="position:relative;height:100%"><canvas id="cB"></canvas></div></div><div class="col"><table class="c"><tr><th>Mảng (tỷ USD)</th><th>2024</th><th>2025</th></tr><tr><td>🔍 Google Search & liên quan</td><td>198,1</td><td><b>224,5</b></td></tr><tr><td>☁️ Google Cloud (tăng ~35,8%)</td><td>43,2</td><td><b>58,7</b></td></tr><tr><td>▶️ Quảng cáo YouTube</td><td>36,1</td><td><b>40,4</b></td></tr><tr><td>🌐 Google Services</td><td>304,9</td><td><b>342,7</b></td></tr></table><div class="tx c" style="font-size:19px">Tổng doanh thu YouTube từ quảng cáo & đăng ký vượt 60 tỷ USD năm 2025.</div></div></div><div class="card c note" style="--k:#FBBC05">📌 <b style="display:inline">Nhận xét khách quan:</b> số liệu chứng minh quy mô và kết quả kinh doanh của Alphabet, nhưng không thể khẳng định toàn bộ mức tăng trưởng chỉ do Design Thinking tạo ra; thành công còn đến từ công nghệ, chiến lược kinh doanh, thương hiệu và nguồn nhân lực.</div>`,
+t('PHẦN 4 – THÁCH THỨC','5 khó khăn Google còn gặp phải')+cd([['⚔️','Cạnh tranh gay gắt','Công cụ tìm kiếm & nền tảng AI mới, cạnh tranh điện toán đám mây, mạng xã hội và video đòi hỏi cải tiến liên tục.'],['🔒','Bảo mật & quyền riêng tư','Bảo vệ thông tin cá nhân, an toàn dữ liệu, minh bạch sử dụng dữ liệu, tuân thủ pháp luật nhiều quốc gia.'],['💸','Chi phí R&D cao','Nghiên cứu công nghệ, phát triển AI, thử nghiệm sản phẩm đòi hỏi vốn, nhân lực, hạ tầng lớn; không phải ý tưởng nào cũng thành công.'],['🌍','Khó đáp ứng nhu cầu toàn cầu','Khác biệt ngôn ngữ, văn hóa, thói quen sử dụng, điều kiện Internet và khả năng tiếp cận công nghệ.'],['⚖️','Áp lực pháp lý & đạo đức','Cạnh tranh, bản quyền, kiểm soát nội dung, quyền riêng tư và trách nhiệm khi phát triển AI.']],3),
+t('PHẦN 6 – GIẢI PHÁP','Sản phẩm, công nghệ & bảo mật')+cd([['🔬','Tăng cường nghiên cứu nhu cầu người dùng','Khảo sát thường xuyên đa nhóm tuổi/quốc gia, nghiên cứu khó khăn thực tế, cho người dùng thử sản phẩm trực tiếp để tránh phát triển theo suy nghĩ chủ quan.'],['🤖','Đẩy mạnh đổi mới công nghệ','Tiếp tục đầu tư vào AI, cải thiện tốc độ & độ chính xác tìm kiếm, phát triển tính năng mới cho Google Workspace, ứng dụng AI trong giáo dục và công việc.'],['🛡️','Nâng cao bảo mật & quyền riêng tư','Minh bạch thu thập/sử dụng dữ liệu, tăng cường bảo vệ thông tin, cho người dùng kiểm soát dữ liệu cá nhân, đảm bảo AI an toàn và có trách nhiệm.']],3),
+t('PHẦN 6 – GIẢI PHÁP','Trải nghiệm UX & đội ngũ sáng tạo')+cd([['🎨','Cải thiện trải nghiệm người dùng (UX)','Thiết kế giao diện đơn giản, dễ sử dụng; hỗ trợ tốt hơn cho người khuyết tật; tối ưu sản phẩm trên điện thoại; hỗ trợ nhiều ngôn ngữ và điều kiện kết nối Internet khác nhau.'],['🚀','Phát triển đội ngũ nhân viên sáng tạo','Tổ chức thường xuyên các buổi Design Sprint; khuyến khích nhân viên đưa ra ý tưởng mới, tăng hợp tác giữa các bộ phận; xây dựng môi trường cởi mở, chấp nhận thử nghiệm và học hỏi từ thất bại.']],2).replace('class="g"','class="g" style="margin-top:40px;font-size:26px"'),
+t('PHẦN 6 – GIẢI PHÁP','6 chỉ số KPI đề xuất')+`<p class="lead c" style="font-size:21px">Lưu ý: đây là chỉ số đề xuất theo góc nhìn quản trị, không phải số liệu nội bộ do Google công bố.</p>`+cd([['😊','Mức độ hài lòng khách hàng','Đánh giá trải nghiệm.'],['🔄','Tỷ lệ người dùng quay lại','Đánh giá khả năng giữ chân.'],['⏱️','Thời gian hoàn thành nhiệm vụ','Đánh giá tính tiện lợi.'],['🐛','Tỷ lệ lỗi sản phẩm','Đánh giá chất lượng.'],['⚡','Thời gian phát triển nguyên mẫu','Đánh giá tốc độ đổi mới.'],['🎯','Tỷ lệ ý tưởng thử nghiệm thành công','Đánh giá hiệu quả sáng tạo.']],3),
+t('PHẦN 7 – TỔNG KẾT','Thành công đạt được vs. hạn chế tồn tại')+`<div class="g" style="grid-template-columns:1.1fr 1fr"><div class="card c" style="--k:#34A853;font-size:26px;line-height:1.8"><b>✅ Thành công đạt được</b>• Hiểu rõ nhu cầu khách hàng<br>• Thúc đẩy sáng tạo và đổi mới<br>• Tăng cường hợp tác giữa các bộ phận<br>• Giảm rủi ro khi phát triển sản phẩm mới<br>• Cải thiện chất lượng và trải nghiệm người dùng<br>• Tạo lợi thế cạnh tranh trên thị trường quốc tế</div><div class="card c" style="--k:#EA4335;font-size:26px;line-height:1.8"><b>⚠️ Hạn chế còn tồn tại</b>• Cạnh tranh công nghệ<br>• Bảo mật và quyền riêng tư<br>• Chi phí nghiên cứu và phát triển<br>• Khác biệt văn hóa giữa các thị trường<br>• Trách nhiệm pháp lý và đạo đức khi ứng dụng AI</div></div>`,
+t('PHẦN 7 – TỔNG KẾT','5 bài học kinh nghiệm & thông điệp cốt lõi')+cd([['🎯','Khách hàng là trung tâm','Phát triển bền vững phải hiểu khách hàng cần gì.'],['💡','Không ngừng sáng tạo','Thường xuyên cải tiến sản phẩm và dịch vụ.'],['🚀','Dám thử nghiệm','Không chờ ý tưởng hoàn hảo mới bắt đầu.'],['🤝','Hợp tác đa chuyên môn','Kết hợp kiến thức nhiều bộ phận để tìm giải pháp tốt hơn.'],['🔄','Cải tiến liên tục','Luôn lắng nghe phản hồi và hoàn thiện sản phẩm.']],5)+`<div class="q c halo" style="margin:50px 30px 0;font-size:32px;background:rgba(10,13,20,.9)">“Muốn thành công và phát triển lâu dài, doanh nghiệp không chỉ cần công nghệ hiện đại mà còn phải biết đặt con người và nhu cầu khách hàng vào trung tâm của quá trình đổi mới.”</div>`,
+t('TÀI LIỆU THAM KHẢO','Cảm ơn quý thầy cô và các bạn đã lắng nghe!')+`<div class="g" style="grid-template-columns:1fr 1fr">`+['Google – Our Story|Lịch sử hình thành và phát triển Google','Google Design – Sprinting Ahead|Quá trình hình thành và ứng dụng Design Sprint','Google Design Sprint Kit|Phương pháp và quy trình Design Sprint','Google Design – Putting Users at the Heart of a Global Design Sprint|Tư duy lấy người dùng làm trung tâm','Alphabet – Annual Report 2025|Số liệu tài chính và doanh thu','Alphabet – Báo cáo rủi ro và thách thức kinh doanh|Các khó khăn và rủi ro của doanh nghiệp'].map((x,i)=>`<div class="card c" style="--k:${C[i%4]};font-size:21px"><b style="font-size:23px"><i>${x.split('|')[0]}</i></b>${x.split('|')[1]}</div>`).join('')+`</div><h1 class="c" style="font-size:64px;margin-top:40px">Q&A 🙋</h1>`
 ];
-const N=['Mở đầu bằng thanh tìm kiếm: Google áp dụng Design Thinking như thế nào?','Giới thiệu bối cảnh và 7 phần của bài.','Lịch sử 1998 → Alphabet 2015, sứ mệnh; ảnh Googleplex minh họa văn hóa cởi mở.','Sơ đồ The Google Ecosystem và 8 sản phẩm kết nối liền mạch.','Vòng lặp 5 bước Empathize → Test; nhấn mạnh thử nghiệm và cải tiến liên tục, ví dụ trang chủ Search tối giản.','Design Sprint 6 giai đoạn; đội đa chuyên môn dán giấy note thảo luận trực tiếp.','Thành công: sản phẩm thực tế, tốc độ đổi mới, mở rộng thị trường.','Doanh thu Alphabet 2024 → 2025 tăng khoảng 15,1%.','So sánh các mảng; lưu ý không quy toàn bộ tăng trưởng cho Design Thinking.','Năm thách thức: cạnh tranh, bảo mật, R&D, toàn cầu, pháp lý & đạo đức.','Ba trụ cột giải pháp: nghiên cứu người dùng, công nghệ, bảo mật.','UX tốt hơn và đội ngũ sáng tạo, chấp nhận học từ thất bại.','Sáu KPI là đề xuất quản trị, không phải số liệu nội bộ của Google.','Đối chiếu 6 thành công và 5 hạn chế.','Năm bài học và thông điệp kết luận.','Cảm ơn, mời đặt câu hỏi.'];
-const st=document.getElementById('st');
-const SH=[['#4285F4','border-radius:50%;height:120px'],['#EA4335','margin:0 30px;width:60px;height:120px;border-radius:30px'],['#FBBC05','height:120px;border-radius:60px 60px 0 0'],['#34A853','height:120px;border-radius:16px']];
-const sh=SH.map(x=>{const d=document.createElement('div');d.className='sh';d.innerHTML=`<i style="background:${x[0]};${x[1]}"></i>`;st.appendChild(d);return d});
-const sb=document.createElement('div');sb.id='sb';sb.innerHTML='<b>G</b><span id="ty"></span><u></u>';st.appendChild(sb);
-const sl=S.map(h=>{const d=document.createElement('div');d.className='s';d.innerHTML=h;st.appendChild(d);return d});
-const dp=n=>[[50+n%4*12,850,.4,.4,n*18,.9],[1550,850-n%3*14,.4,.4,-n*14,.9],[1550,60+n%2*10,.4,.4,n*22,.9],[50,60+n%3*10,.4,.4,-n*20,.9]];
-const SY=[1,1.7,2.4,3.2];
-const P={0:[[1430,170,1.2,1.2,0,1],[150,700,1,1,30,1],[1400,720,1.2,1.2,-20,1],[170,200,1,1,20,1]],
-5:[[1103,473,.45,.45,0,1],[1157,473,.45,.45,45,1],[1103,527,.45,.45,90,1],[1157,527,.45,.45,0,1]],
-7:[1000,1150,1300,1450].map((x,i)=>[x,770-60*SY[i],.8,SY[i],0,1]),
-14:[[830,200,.5,.5,0,1],[1490,200,.5,.5,0,1],[830,800,.5,.5,0,1],[1490,800,.5,.5,0,1]],
-15:[[560,110,.8,.8,0,1],[720,110,.8,.8,0,1],[880,110,.8,.8,0,1],[1040,110,.8,.8,0,1]]};
-const FT='How does Google apply Design Thinking? 🔍',ty=document.getElementById('ty');
-let cur=-1,tm,cnt;
-function go(n){
- n=Math.max(0,Math.min(15,n));if(n===cur)return;cur=n;
- sl.forEach((s,i)=>s.classList.toggle('on',i===n));
- (P[n]||dp(n)).forEach((p,i)=>{const s=sh[i];s.style.transform=`translate3d(${p[0]-60}px,${p[1]-60}px,0) rotate3d(0,0,1,${p[4]}deg) scale(${p[2]},${p[3]})`;s.style.opacity=p[5]});
- const b=n===0?[420,330,1,1]:n===15?[420,330,1,0]:[1130,22,.5,1];
- sb.style.transform=`translate3d(${b[0]}px,${b[1]}px,0) scale(${b[2]})`;sb.style.opacity=b[3];
- clearInterval(tm);const ch=Array.from(FT);
- if(n===0){ty.textContent='';let k=0;tm=setInterval(()=>{ty.textContent=ch.slice(0,++k).join('');if(k>=ch.length)clearInterval(tm)},70)}else ty.textContent=FT;
- clearInterval(cnt);
- if(n===7){const t0=performance.now(),es=[...sl[7].querySelectorAll('.n')];cnt=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/1800);es.forEach(e=>e.textContent=(e.dataset.n*p).toFixed(+e.dataset.d).replace('.',','));if(p>=1)clearInterval(cnt)},40)}
- document.getElementById('bar').style.width=(n+1)/16*100+'%';
- document.getElementById('pg').textContent=String(n+1).padStart(2,'0')+' / 16';
- document.getElementById('nt').textContent='📝 '+N[n];
-}
-function fit(){st.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`}
+const N=['Mở màn: tên lửa Google X che kín màn hình, thu nhỏ rồi bay ra; thanh tìm kiếm gõ câu hỏi chủ đề.','Dẫn nhập và lộ trình 7 phần.','Google thành lập 1998, tái cấu trúc thành Alphabet 2015; sứ mệnh và 5 định hướng.','Hệ sinh thái 8 lĩnh vực sản phẩm.','Quy trình 5 bước Tư duy thiết kế; ví dụ giao diện Google Search tối giản.','Design Sprint 6 giai đoạn: kiểm chứng ý tưởng cực nhanh.','Thành công: sản phẩm đúng nhu cầu, đổi mới nhanh, mở rộng thị trường.','Doanh thu Alphabet 350,018 → 402,836 tỷ USD, tăng ~15,1%.','Cơ cấu các mảng; lưu ý không quy hết tăng trưởng cho Design Thinking.','5 thách thức: cạnh tranh, bảo mật, chi phí R&D, toàn cầu hóa, pháp lý.','Giải pháp 1: nghiên cứu người dùng, công nghệ AI, bảo mật.','Giải pháp 2: UX và đội ngũ sáng tạo.','6 KPI đề xuất (không phải số liệu nội bộ của Google).','Tổng kết: thành công và hạn chế.','5 bài học và thông điệp cốt lõi.','Tài liệu tham khảo, cảm ơn và Q&A.'];
+const view=$('#view');
+C.forEach((c,k)=>{const d=document.createElement('div');d.className='sh';d.style.cssText=`background:${c};border-radius:${['50%','70px','200px 200px 0 0','28px'][k]}`;view.appendChild(d)});
+H.forEach(h=>{const s=document.createElement('section');s.className='sl';s.innerHTML=h;view.appendChild(s)});
+const sl=$$('.sl'), sh=$$('.sh'), SZ=[[240,240],[340,150],[240,240],[200,200]];
+function morph(i){const st=Flip.getState('.sh');sh.forEach((e,k)=>{const a=i*.9+k*1.57,w=SZ[k][0],h=SZ[k][1];e.style.width=w+'px';e.style.height=h+'px';e.style.left=(960+Math.cos(a)*820-w/2)+'px';e.style.top=(540+Math.sin(a)*440-h/2)+'px'});Flip.from(st,{duration:1.2,ease:'power3.inOut'})}
+function fit(){$('#stage').style.transform=`scale(${Math.min(innerWidth/1920,innerHeight/1080)})`}
 addEventListener('resize',fit);fit();
-const nx=()=>go(cur+1),pv=()=>go(cur-1),nt=document.getElementById('nt');
-const tg=()=>nt.style.display=nt.style.display==='block'?'none':'block',fs=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();nx()}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();pv()}else if(e.key==='n')tg();else if(e.key==='f')fs()});
-let lk=0;addEventListener('wheel',e=>{if(lk)return;lk=1;setTimeout(()=>lk=0,900);e.deltaY>0?nx():pv()},{passive:true});
-let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)d<0?nx():pv()});
-document.getElementById('bn').onclick=tg;document.getElementById('bf').onclick=fs;
-go(0);
-</script></body></html>
+let cur=-1,busy=false,ch=[];
+const O={maintainAspectRatio:false,animation:{duration:1400},plugins:{legend:{display:false}}};
+Chart.defaults.color='#fff';Chart.defaults.borderColor='rgba(255,255,255,.15)';
+function mk(n){
+ if(n==7)ch.push(new Chart($('#cA'),{type:'bar',data:{labels:['2024','2025'],datasets:[{data:[350.018,402.836],backgroundColor:['#4285F4','#34A853'],borderRadius:12}]},options:O}));
+ if(n==8)ch.push(new Chart($('#cB'),{type:'bar',data:{labels:['Search','Cloud','YouTube Ads','Services'],datasets:[{label:'2024',data:[198.1,43.2,36.1,304.9],backgroundColor:'#4285F4'},{label:'2025',data:[224.5,58.7,40.4,342.7],backgroundColor:'#FBBC05'}]},options:{...O,plugins:{legend:{display:true}}}}));
+ if(n==7||n==8)sl[n].querySelectorAll('[data-v]').forEach(el=>{const o={v:0};gsap.to(o,{v:+el.dataset.v,duration:2,ease:'power2.out',onUpdate(){el.textContent=o.v.toFixed(+el.dataset.d).replace('.',',')}})});
+}
+/* Mở đầu: tên lửa che kín màn hình -> thu nhỏ dần -> bay ra góc trên phải */
+function intro(){
+ const c=sl[0].querySelectorAll('.c'),r=$('#rk');
+ $('#typed').textContent='';
+ gsap.set(c,{opacity:0,y:30});
+ gsap.set(r,{x:960-60-40,y:540-830-93,scale:13,rotation:0,opacity:1});
+ gsap.timeline()
+  .to(r,{scale:14,duration:.9,ease:'sine.inOut'})
+  .to(r,{x:0,y:0,scale:1,rotation:59,duration:1.3,ease:'power3.inOut'})
+  .to(r,{x:'+=8',y:'-=5',duration:.07,repeat:9,yoyo:true})
+  .to(r,{x:1780,y:-1100,duration:1.8,ease:'expo.out'})
+  .to(c,{opacity:1,y:0,stagger:.2,duration:.8},'-=1.3')
+  .to('#typed',{text:'How does Google apply Design Thinking? 🔍',duration:2.2,ease:'none'},'-=.5')
+  .set(r,{opacity:0});
+}
+function go(n){
+ if(busy||n<0||n>15||n===cur)return;
+ busy=true;ch.forEach(c=>c.destroy());ch=[];
+ const a=sl[cur],b=sl[n],f=n>cur;cur=n;
+ gsap.set(b,{clearProps:'all'});b.classList.add('on');
+ $('#bar').style.width=((n+1)/16*100)+'%';$('#cnt').textContent=String(n+1).padStart(2,'0')+' / 16';$('#nt').textContent=N[n];
+ const tl=gsap.timeline({onComplete(){if(a){a.classList.remove('on');gsap.set(a,{clearProps:'all'})}gsap.set('#gl',{opacity:0});busy=false}});
+ morph(n);
+ if(!f)tl.fromTo(b,{opacity:0,x:-200},{opacity:1,x:0,duration:.7},0).to(a,{opacity:0,x:200,duration:.7},0);
+ else if(n==1)tl.to(a,{scale:3,opacity:0,duration:.9,ease:'power3.in'},0).fromTo(b,{opacity:0},{opacity:1,duration:.6},.5);
+ else if(n==2)tl.fromTo(b,{rotationY:-90,transformOrigin:'right center',opacity:0},{rotationY:0,opacity:1,duration:1,ease:'power3.out'},0).to(a,{rotationY:90,transformOrigin:'left center',opacity:0,duration:1},0);
+ else if(n==3)tl.fromTo(b,{rotationY:90,transformOrigin:'left center',opacity:0},{rotationY:0,opacity:1,duration:1.1,ease:'power3.out'},0).to(a,{rotationY:-60,transformOrigin:'left center',opacity:0,duration:.9},0).from(b.querySelector('.fr'),{scale:.2,duration:1.1,ease:'back.out(1.4)'},.3);
+ else if(n==4||n==5){tl.fromTo(b,{x:1920},{x:0,duration:1,ease:'power3.inOut'},0).to(a,{x:-600,opacity:0,duration:1},0);
+  if(n==5)tl.fromTo('#ln',{scaleX:0,opacity:1},{scaleX:1,duration:.5},0).to('#ln',{opacity:0,duration:.5},.6).from(b.querySelectorAll('.spin'),{rotation:-120,transformOrigin:'0 50%',stagger:.08,duration:.8,ease:'back.out(1.2)'},.3)}
+ else if(n>=6&&n<=8)tl.fromTo(b,{y:1080},{y:0,duration:1,ease:'power3.out'},0).to(a,{y:-300,opacity:0,duration:.8},0);
+ else if(n==9)tl.to('#gl',{opacity:.45,duration:.07,repeat:5,yoyo:true},0).set('#gl',{opacity:0},.5).to(a,{opacity:0,duration:.15},0).fromTo(b,{opacity:0,x:-30,filter:'drop-shadow(8px 0 #f00) drop-shadow(-8px 0 #0ff)'},{opacity:1,x:0,filter:'none',duration:.35,ease:'steps(4)'},.15);
+ else if(n>=10&&n<=12)tl.fromTo(b,{x:n%2?1000:-1000,opacity:0},{x:0,opacity:1,duration:.9,ease:'back.out(1.4)'},0).to(a,{opacity:0,duration:.5},0);
+ else if(n==15)tl.fromTo(b,{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(150% at 50% 50%)',duration:1.3,ease:'power2.inOut'},0).to(a,{scale:.88,opacity:0,duration:1.3,ease:'power2.in'},0);
+ else tl.fromTo(b,{opacity:0,scale:.85},{opacity:1,scale:1,duration:1},0).to(a,{opacity:0,scale:1.1,duration:.8},0);
+ const els=b.querySelectorAll('.c');
+ if(n==12)tl.from(b.querySelectorAll('.g .c'),{rotationX:-90,transformOrigin:'top center',transformPerspective:900,opacity:0,stagger:.12,duration:.7},.6);
+ else if(n!=0&&n!=5)tl.from(els,{y:50,opacity:0,stagger:.07,duration:.6},.35);
+ tl.add(()=>mk(n),.7);
+ if(n==0)tl.add(intro,.3);
+}
+$$('.sl').forEach(s=>{s.addEventListener('mousemove',e=>{const c=e.target.closest('.tilt');if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;gsap.to(c,{rotationY:px*14,rotationX:-py*14,transformPerspective:800,duration:.3,force3D:true})});s.addEventListener('mouseout',e=>{const c=e.target.closest('.tilt');if(c)gsap.to(c,{rotationX:0,rotationY:0,duration:.4})})});
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))go(cur-1)});
+let wl=0;addEventListener('wheel',e=>{if(Date.now()-wl<1300)return;wl=Date.now();go(cur+(e.deltaY>0?1:-1))},{passive:true});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
+$('#bn').onclick=()=>{const n=$('#nt');n.style.display=n.style.display=='block'?'none':'block'};
+$('#bf').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('load',()=>{sl[0].classList.add('on');cur=0;$('#bar').style.width='6.25%';$('#nt').textContent=N[0];morph(0);intro()});
+</script>
+</body>
+</html>
