@@ -14,7 +14,8 @@
 html,body{height:100%;overflow:hidden;background:#05070c;font-family:'Plus Jakarta Sans',sans-serif;color:#fff}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;overflow:hidden;background:radial-gradient(circle at 25% 15%,#1b2540,#0a0d14 70%)}
 #view,.sl{position:absolute;inset:0}
-.sl{padding:64px 90px;display:none;z-index:2;perspective:1800px}
+#view{perspective:1800px;transform-style:preserve-3d}
+.sl{padding:64px 90px;display:none;z-index:2;transform-style:preserve-3d;backface-visibility:hidden}
 .sl.on{display:block}
 .sh{position:absolute;z-index:0;opacity:.28}
 h1{font-size:84px;font-weight:800;line-height:1.1;max-width:1400px}
@@ -126,21 +127,56 @@ function go(n){
  $('#bar').style.width=((n+1)/16*100)+'%';$('#cnt').textContent=String(n+1).padStart(2,'0')+' / 16';$('#nt').textContent=N[n];
  const tl=gsap.timeline({onComplete(){if(a){a.classList.remove('on');gsap.set(a,{clearProps:'all'})}gsap.set('#gl',{opacity:0});busy=false}});
  morph(n);
- if(!f)tl.fromTo(b,{opacity:0,x:-200},{opacity:1,x:0,duration:.7},0).to(a,{opacity:0,x:200,duration:.7},0);
- else if(n==1)tl.to(a,{scale:3,opacity:0,duration:.9,ease:'power3.in'},0).fromTo(b,{opacity:0},{opacity:1,duration:.6},.5);
- else if(n==2)tl.fromTo(b,{rotationY:-90,transformOrigin:'right center',opacity:0},{rotationY:0,opacity:1,duration:1,ease:'power3.out'},0).to(a,{rotationY:90,transformOrigin:'left center',opacity:0,duration:1},0);
- else if(n==3)tl.fromTo(b,{rotationY:90,transformOrigin:'left center',opacity:0},{rotationY:0,opacity:1,duration:1.1,ease:'power3.out'},0).to(a,{rotationY:-60,transformOrigin:'left center',opacity:0,duration:.9},0).from(b.querySelector('.fr'),{scale:.2,duration:1.1,ease:'back.out(1.4)'},.3);
- else if(n==4||n==5){tl.fromTo(b,{x:1920},{x:0,duration:1,ease:'power3.inOut'},0).to(a,{x:-600,opacity:0,duration:1},0);
-  if(n==5)tl.fromTo('#ln',{scaleX:0,opacity:1},{scaleX:1,duration:.5},0).to('#ln',{opacity:0,duration:.5},.6).from(b.querySelectorAll('.spin'),{rotation:-120,transformOrigin:'0 50%',stagger:.08,duration:.8,ease:'back.out(1.2)'},.3)}
- else if(n>=6&&n<=8)tl.fromTo(b,{y:1080},{y:0,duration:1,ease:'power3.out'},0).to(a,{y:-300,opacity:0,duration:.8},0);
- else if(n==9)tl.to('#gl',{opacity:.45,duration:.07,repeat:5,yoyo:true},0).set('#gl',{opacity:0},.5).to(a,{opacity:0,duration:.15},0).fromTo(b,{opacity:0,x:-30,filter:'drop-shadow(8px 0 #f00) drop-shadow(-8px 0 #0ff)'},{opacity:1,x:0,filter:'none',duration:.35,ease:'steps(4)'},.15);
- else if(n>=10&&n<=12)tl.fromTo(b,{x:n%2?1000:-1000,opacity:0},{x:0,opacity:1,duration:.9,ease:'back.out(1.4)'},0).to(a,{opacity:0,duration:.5},0);
- else if(n==15)tl.fromTo(b,{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(150% at 50% 50%)',duration:1.3,ease:'power2.inOut'},0).to(a,{scale:.88,opacity:0,duration:1.3,ease:'power2.in'},0);
- else tl.fromTo(b,{opacity:0,scale:.85},{opacity:1,scale:1,duration:1},0).to(a,{opacity:0,scale:1.1,duration:.8},0);
+ const D=1.2;
+ if(!f){ /* lùi: băng chuyền 3D ngược */
+  tl.fromTo(b,{rotationY:-65,x:-700,z:-900,opacity:0},{rotationY:0,x:0,z:0,opacity:1,duration:D,ease:'power3.out'},0)
+    .to(a,{rotationY:65,x:700,z:-900,opacity:0,duration:D,ease:'power3.out'},0);
+ }
+ else if(n==1){ /* lao xuyên thanh Search: phóng thẳng vào camera */
+  tl.to(a,{z:1500,opacity:0,duration:1,ease:'power3.in'},0)
+    .fromTo(b,{z:-1800,opacity:0},{z:0,opacity:1,duration:1.2,ease:'power3.out'},.4);
+ }
+ else if(n==2){ /* khối lập phương 3D thật: 2 mặt cùng xoay quanh trục đặt sau màn hình */
+  tl.fromTo(b,{rotationY:90,transformOrigin:'50% 50% -960px'},{rotationY:0,duration:D+.2,ease:'power3.inOut'},0)
+    .to(a,{rotationY:-90,transformOrigin:'50% 50% -960px',duration:D+.2,ease:'power3.inOut'},0);
+ }
+ else if(n==3){ /* lật trang sách kính */
+  tl.fromTo(b,{rotationY:100,transformOrigin:'left center',z:-300,opacity:0},{rotationY:0,z:0,opacity:1,duration:D+.2,ease:'power3.out'},0)
+    .to(a,{rotationY:-100,transformOrigin:'left center',duration:D+.2,ease:'power3.inOut'},0)
+    .from(b.querySelector('.fr'),{scale:.2,z:-600,duration:1.2,ease:'back.out(1.4)'},.5);
+ }
+ else if(n==4||n==5){ /* băng chuyền quỹ đạo 3D */
+  tl.fromTo(b,{rotationY:70,x:900,z:-1000,opacity:0},{rotationY:0,x:0,z:0,opacity:1,duration:D+.2,ease:'power3.inOut'},0)
+    .to(a,{rotationY:-70,x:-900,z:-1000,opacity:0,duration:D+.2,ease:'power3.inOut'},0);
+  if(n==5)tl.fromTo('#ln',{scaleX:0,opacity:1},{scaleX:1,duration:.5},0).to('#ln',{opacity:0,duration:.5},.6)
+    .from(b.querySelectorAll('.spin'),{rotationX:-90,rotationZ:-40,z:-300,transformOrigin:'0 50%',transformPerspective:900,stagger:.08,duration:.9,ease:'back.out(1.2)'},.5);
+ }
+ else if(n>=6&&n<=8){ /* ngả mặt phẳng từ dưới bật lên, slide cũ gập ra sau */
+  tl.fromTo(b,{rotationX:-70,y:700,z:-700,transformOrigin:'center bottom',opacity:0},{rotationX:0,y:0,z:0,opacity:1,duration:D,ease:'power3.out'},0)
+    .to(a,{rotationX:50,y:-250,z:-700,transformOrigin:'center top',opacity:0,duration:D*.8,ease:'power2.in'},0);
+ }
+ else if(n==9){ /* glitch + rung 3D */
+  tl.to('#gl',{opacity:.45,duration:.07,repeat:5,yoyo:true},0).set('#gl',{opacity:0},.5)
+    .to(a,{rotationZ:-6,z:-500,opacity:0,duration:.25},0)
+    .fromTo(b,{opacity:0,rotationY:-25,z:-400,filter:'drop-shadow(10px 0 #f00) drop-shadow(-10px 0 #0ff)'},{opacity:1,rotationY:0,z:0,filter:'none',duration:.5,ease:'steps(5)'},.15);
+ }
+ else if(n>=10&&n<=12){ /* cánh cửa 3D xoay mở */
+  const L=n%2==0;
+  tl.fromTo(b,{rotationY:L?-95:95,transformOrigin:L?'left center':'right center',opacity:0},{rotationY:0,opacity:1,duration:D+.1,ease:'back.out(1.2)'},0)
+    .to(a,{rotationY:L?60:-60,transformOrigin:L?'right center':'left center',z:-600,opacity:0,duration:D,ease:'power2.in'},0);
+ }
+ else if(n==15){ /* mở vòng tròn + đẩy sâu 3D */
+  tl.fromTo(b,{clipPath:'circle(0% at 50% 50%)',z:-500},{clipPath:'circle(150% at 50% 50%)',z:0,duration:1.4,ease:'power2.inOut'},0)
+    .to(a,{scale:.85,z:-700,opacity:0,duration:1.4,ease:'power2.in'},0);
+ }
+ else { /* 13, 14: hội tụ sân khấu: lùi xa rồi lao tới, hơi nghiêng */
+  tl.fromTo(b,{z:-1500,rotationX:25,rotationZ:6,opacity:0},{z:0,rotationX:0,rotationZ:0,opacity:1,duration:D+.2,ease:'power3.out'},0)
+    .to(a,{z:900,rotationX:-15,opacity:0,duration:.9,ease:'power2.in'},0);
+ }
  const els=b.querySelectorAll('.c');
- if(n==12)tl.from(b.querySelectorAll('.g .c'),{rotationX:-90,transformOrigin:'top center',transformPerspective:900,opacity:0,stagger:.12,duration:.7},.6);
- else if(n!=0&&n!=5)tl.from(els,{y:50,opacity:0,stagger:.07,duration:.6},.35);
- tl.add(()=>mk(n),.7);
+ if(n==12)tl.from(b.querySelectorAll('.g .c'),{rotationX:-90,transformOrigin:'top center',transformPerspective:900,opacity:0,stagger:.12,duration:.7},.7);
+ else if(n!=0&&n!=5)tl.from(els,{y:50,z:-250,rotationX:-40,transformPerspective:900,opacity:0,stagger:.07,duration:.7,ease:'power3.out'},.5);
+ tl.add(()=>mk(n),.9);
  if(n==0)tl.add(intro,.3);
 }
 $$('.sl').forEach(s=>{s.addEventListener('mousemove',e=>{const c=e.target.closest('.tilt');if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;gsap.to(c,{rotationY:px*14,rotationX:-py*14,transformPerspective:800,duration:.3,force3D:true})});s.addEventListener('mouseout',e=>{const c=e.target.closest('.tilt');if(c)gsap.to(c,{rotationX:0,rotationY:0,duration:.4})})});
